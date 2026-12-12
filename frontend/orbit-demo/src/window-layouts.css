@@ -1,0 +1,367 @@
+/* 每个窗口的布局取决于自身宽高比，规则切换时保留同一棵 DOM 和输入状态。 */
+.reviewBtn {
+  font-size:11px;
+  color:#b9cbd3;
+  white-space:nowrap;
+  padding:4px 7px;
+  border:1px solid #33434f;
+  border-radius:5px
+}
+.reviewBtn:hover {
+  color:var(--mint);
+  border-color:var(--mint)
+}
+.ratioRow {
+  display:grid;
+  grid-template-columns:minmax(90px,1.5fr) repeat(3,1fr);
+  gap:5px;
+  align-items:center;
+  padding:8px 0;
+  border-top:1px solid #2d3b46
+}
+.ratioRow>span {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px
+}
+.ratioRow svg {
+  color:var(--t)
+}
+.ratioRow a {
+  color:#b7e9dc;
+  border:1px solid #35454e;
+  text-align:center;
+  text-decoration:none;
+  font-size:12px;
+  border-radius:4px;
+  padding:4px 0
+}
+.ratioRow a:hover,.ratioRow a:focus-visible {
+  background:#213a3b
+}
+.win .wh,.win .winfoot {
+  flex-shrink:0
+}
+.listIntro>.smallnote,.sessionPeek {
+  display:none
+}
+.sessionPeek {
+  border-left:2px solid var(--t);
+  padding:2px 12px;
+  min-width:0;
+  overflow:auto
+}
+.sessionPeek strong {
+  display:block;
+  font-size:14px;
+  margin-top:3px
+}
+.sessionPeek p {
+  font-size:12px;
+  color:#c4d0d7;
+  margin:4px 0
+}
+.sessionPeek>span {
+  color:#96a7b4;
+  font-size:10px
+}
+.content>* {
+  min-width:0
+}
+.talkrow>span {
+  min-width:0
+}
+.content .sessions,.chatHead,.prefControls,.prefActions,.officeNote,.traceEvents {
+  min-width:0
+}
+.content h3,.talkrow b,.wTitle,.smallnote {
+  overflow-wrap:anywhere
+}
+.composer {
+  min-width:0
+}
+.wh,.tabBtn,.setting,.status {
+  -webkit-tap-highlight-color:transparent
+}
+.windowView[data-layout=wide] .content {
+  padding:7px 10px
+}
+.windowView[data-layout=wide] .wh {
+  min-height:29px
+}
+.windowView[data-layout=wide] .winfoot {
+  min-height:15px
+}
+.windowView[data-layout=wide] .content h3 {
+  font-size:14px;
+  margin:1px 0 4px
+}
+.windowView[data-layout=wide] .descriptor {
+  font-size:8px
+}
+.windowView[data-layout=wide] .content .smallnote {
+  font-size:10px
+}
+.windowView[data-id=list][data-layout=wide] .content {
+  display:grid;
+  grid-template-columns:minmax(74px,.45fr) minmax(146px,1.22fr) minmax(92px,1.15fr);
+  gap:10px;
+  align-items:stretch
+}
+.windowView[data-layout=wide] .listIntro>.smallnote {
+  display:block
+}
+.windowView[data-layout=wide] .sessions {
+  display:flex;
+  align-items:stretch;
+  gap:6px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  min-height:0
+}
+.windowView[data-layout=wide] .talkrow {
+  width:auto;
+  flex:1;
+  min-width:40px;
+  min-height:0;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:4px 2px;
+  border:1px solid #354451;
+  border-radius:5px;
+  overflow:hidden
+}
+.windowView[data-layout=wide] .talkrow[aria-current=true] {
+  border-color:var(--t)
+}
+.windowView[data-layout=wide] .talkrow>svg,.windowView[data-layout=wide] .talkrow small,.windowView[data-layout=wide] .talkrow em {
+  display:none
+}
+.windowView[data-layout=wide] .talkrow>span {
+  height:100%;
+  display:flex;
+  align-items:center
+}
+.windowView[data-layout=wide] .talkrow b {
+  font-size:12px;
+  line-height:1.05;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  max-height:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap
+}
+.windowView[data-layout=wide] .sessionPeek,.windowView[data-layout=tall] .sessionPeek {
+  display:block
+}
+.windowView[data-id=office][data-layout=wide] .content {
+  display:grid;
+  grid-template-columns:minmax(54px,.35fr) minmax(96px,1.2fr) minmax(94px,1fr);
+  gap:10px;
+  align-items:stretch
+}
+.windowView[data-layout=wide] .officeNav {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  margin:0
+}
+.windowView[data-layout=wide] .tabBtn {
+  padding:3px 5px
+}
+.windowView[data-layout=wide] .actors {
+  overflow:auto
+}
+.windowView[data-layout=wide] .deskBtn .art {
+  height:100%;
+  min-height:60px;
+  max-height:145px
+}
+.windowView[data-layout=wide] .officeNote {
+  align-self:center
+}
+.windowView[data-layout=wide] .traceEvents,.windowView[data-layout=wide] .evidence {
+  overflow:auto;
+  margin:0;
+  min-height:0
+}
+.windowView[data-layout=wide] .trow {
+  padding:4px;
+  gap:4px;
+  font-size:11px
+}
+.windowView[data-layout=wide] .trow em {
+  display:none
+}
+.windowView[data-kind=chat][data-layout=wide] .content {
+  display:grid;
+  grid-template-columns:minmax(72px,.63fr) minmax(90px,1.8fr) minmax(84px,1fr);
+  gap:10px;
+  align-items:stretch
+}
+.windowView[data-layout=wide] .chatHead {
+  align-self:center
+}
+.windowView[data-layout=wide] .chatLog,.windowView[data-layout=tall] .chatLog {
+  overflow:auto;
+  min-height:0;
+  padding-right:4px
+}
+.windowView[data-layout=wide] .composer {
+  align-self:center;
+  flex-wrap:wrap;
+  margin:0
+}
+.windowView[data-layout=wide] .composer input {
+  width:100%;
+  flex:1 1 70px
+}
+.windowView[data-layout=wide] .composer button {
+  margin-left:auto;
+  padding:4px 8px
+}
+.windowView[data-id=settings][data-layout=wide] .content {
+  display:grid;
+  grid-template-columns:minmax(68px,.48fr) minmax(155px,1.7fr) minmax(72px,.8fr);
+  gap:8px;
+  align-items:center
+}
+.windowView[data-layout=wide] .prefControls {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  height:100%;
+  align-items:center
+}
+.windowView[data-layout=wide] .setting {
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  padding:3px 4px;
+  gap:5px;
+  min-width:0;
+  border-bottom:0;
+  border-left:1px solid #31414d;
+  font-size:11px
+}
+.windowView[data-layout=wide] .setting select {
+  max-width:100%
+}
+.windowView[data-layout=wide] .prefActions .smallnote {
+  margin:0 0 4px;
+  font-size:10px;
+  line-height:1.3
+}
+.windowView[data-layout=tall] .content {
+  padding:12px 10px
+}
+.windowView[data-layout=tall] .listIntro>.smallnote {
+  display:block
+}
+.windowView[data-layout=tall] .sessions {
+  display:grid;
+  gap:7px;
+  margin:12px 0
+}
+.windowView[data-layout=tall] .talkrow {
+  align-items:flex-start;
+  border:1px solid #33424e;
+  border-radius:5px;
+  padding:8px 6px
+}
+.windowView[data-layout=tall] .talkrow[aria-current=true] {
+  border-color:var(--t)
+}
+.windowView[data-layout=tall] .talkrow>svg {
+  margin-top:3px
+}
+.windowView[data-layout=tall] .talkrow em {
+  white-space:nowrap;
+  font-size:8px
+}
+.windowView[data-layout=tall] .sessionPeek {
+  padding:4px 8px
+}
+.windowView[data-layout=tall] .actors {
+  flex-direction:column
+}
+.windowView[data-layout=tall] .deskBtn .art {
+  height:144px
+}
+.windowView[data-layout=tall] .officeNote {
+  margin-top:12px
+}
+.windowView[data-layout=tall] .trow {
+  align-items:flex-start
+}
+.windowView[data-layout=tall] .evidence {
+  margin-top:12px
+}
+.windowView[data-kind=chat][data-layout=tall] .content {
+  display:grid;
+  grid-template-rows:auto minmax(36px,1fr) auto;
+  gap:8px
+}
+.windowView[data-layout=tall] .chatLog {
+  justify-content:flex-start
+}
+.windowView[data-layout=tall] .composer {
+  margin:0
+}
+.windowView[data-layout=tall] .msg {
+  max-width:100%
+}
+.windowView[data-layout=tall] .setting {
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px
+}
+.windowView[data-layout=tall] .prefActions {
+  margin-top:15px
+}
+.windowView[data-layout=tall] .setting select {
+  width:100%
+}
+@media(max-width:460px) {
+  .reviewBtn {
+    font-size:10px;
+    padding:3px 4px
+  }
+  .edition,.header-rule {
+    display:none
+  }
+  .top {
+    padding:0 10px
+  }
+  .header-right {
+    gap:5px
+  }
+}
+@media(max-height:440px) and (min-width:600px) {
+  body { grid-template-rows:38px minmax(0,1fr) }
+  .top { padding:0 14px }
+  .brand strong { font-size:17px }
+  .brand svg { width:24px; height:24px }
+  .intro { top:9px; left:14px }
+  .intro h1 { font-size:19px; margin:2px 0 }
+  .intro .eyebrow,.intro p { display:none }
+  #inspector { top:50%; right:10px; left:auto; bottom:auto; width:190px; transform:translateY(-50%); }
+  #previewArt { height:80px }
+  .insbody { padding:8px 11px 10px }
+  .insbody h2 { font-size:16px }
+  .insbody p { font-size:11px }
+  .insbody .primary { padding:4px 9px }
+
+}
+.talkrow .shortLabel,.windowView[data-layout=wide] .talkrow .longLabel {
+  display:none
+}
+.windowView[data-layout=wide] .talkrow .shortLabel {
+  display:inline
+}
+.windowView[data-layout=wide] .talkrow b {
+  letter-spacing:.1em
+}

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>LiteAgent · 轨道工作台</title><style>%%STYLE%%</style></head>
+<body><header class="top"><div class="brand"><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><circle cx="18" cy="18" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="18" cy="18" rx="16" ry="5.7" transform="rotate(-32 18 18)" fill="none" stroke="currentColor" stroke-width="1.65"/><circle cx="28.7" cy="8.2" r="2.4" fill="currentColor"/></svg><strong>LiteAgent</strong><span class="edition mono">/ ORBIT</span></div><div class="header-right"><button id="newConversation" class="createConversation" type="button">＋ 新建对话</button><span class="offline"><i></i>本地离线</span><span class="header-rule"></span><button id="review" class="reviewBtn" aria-label="审阅窗口比例" title="审阅窗口比例">比例审阅</button><button id="help" class="iconBtn" aria-label="操作指南" title="操作指南">?</button><button id="topSettings" class="iconBtn" aria-label="打开设置" title="打开设置"></button></div></header>
+<main id="world" aria-label="轨道工作台"><canvas id="stars" aria-hidden="true"></canvas><section id="stage" aria-label="页面轨道"><canvas id="sphere" tabindex="0" aria-label="页面球。方向键转动，加减键缩放，数字一至四选择页面，Esc 取消选中。"></canvas><div id="faceThumbnails" inert aria-hidden="true"></div>
+<div class="intro"><div class="eyebrow"><span class="line"></span>ORBITAL WORKSPACE <small>/ 01</small></div><h1>轨道工作台<span>.</span></h1><p id="orbitHint" role="status">选择页面预览，拖出页面以悬挂窗口。</p></div>
+<div class="sceneTools"><button id="anim" class="iconBtn" aria-label="暂停自转"></button><span class="vsep"></span><button id="zoomOut" class="iconBtn" aria-label="缩小球体">−</button><output id="zoomLabel" class="mono">100%</output><button id="zoomIn" class="iconBtn" aria-label="放大球体">+</button><span class="vsep"></span><button id="home" class="iconBtn" aria-label="复位视角" title="复位视角"></button></div>
+</section>
+<aside id="inspector" aria-labelledby="pgname" hidden>
+  <div id="previewArt" inert aria-hidden="true"></div>
+  <div class="insbody"><h2 id="pgname"></h2><p id="pgdesc"></p><button class="primary" id="pin"></button></div>
+</aside>
+<div id="parkedViews" inert aria-hidden="true"></div>
+<div id="layer" aria-label="悬挂窗口"></div><div id="ghost" hidden></div><div id="toast" role="status" aria-live="polite"></div></main>
+<dialog id="ratioGuide"><form method="dialog"><div class="eyebrow">LAYOUT LAB</div><h2>窗口比例审阅</h2><p>选一个示例，在单独的本地标签页里查看。当前工作台布局会保留。</p><div id="ratioChoices"></div><p class="smallnote">横长示例在桌面或横屏下更清楚。窗口会按实际可用空间选择布局。</p><button class="primary">返回工作台</button></form></dialog>
+<dialog id="manual"><form method="dialog"><div class="eyebrow">FLIGHT MANUAL</div><h2>操作指南</h2><p>单击彩色页面即可选中，球体停在当前角度。点击工作区空白处（含黑色占位页）或按 Esc 可取消选中，同时收起预览并清除浮窗高亮。窗口和草稿会保留，自动旋转开启时会恢复自转。按住页面并拖动可悬挂窗口。</p><p>拖动空白或黑色页面旋转，用滚轮或 ＋／− 调整缩放。数字 1–4 快速选页，Enter 悬挂已选页。</p><p>拖标题栏移动窗口。拖上、下、左、右任一边调整高度或宽度，拖四个角可同时调整宽高。靠近工作区边缘或相邻窗口会自动吸附，亮边表示已对齐。继续往外拉即可脱开。标题栏获得焦点后，方向键移动窗口，Shift 加方向键调整大小。用 Tab 选中边或角后，方向键可移动该边或角。</p><p>点「新建对话」会增加一个球面页面和一个围栏工区。拖动工区地图可平移，点电脑查看该次运行。每次最多放置十个对话，移出工作台后仍可从列表找回。</p><button class="primary">知道了</button></form></dialog>
+<script>%%SCRIPT%%</script></body></html>

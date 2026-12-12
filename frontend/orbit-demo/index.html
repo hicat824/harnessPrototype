@@ -1,0 +1,2602 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>LiteAgent · 轨道工作台</title><style>:root {
+  color-scheme:dark;
+  --bg:#070b12;
+  --panel:#101722;
+  --well:#0b121b;
+  --line:#2a3542;
+  --text:#edf3f4;
+  --muted:#a2b1bd;
+  --weak:#748596;
+  --mint:#86edcf;
+  --mono:"IBM Plex Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif
+}
+* {
+  box-sizing:border-box
+}
+html,body {
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden
+}
+body {
+  display:grid;
+  grid-template-rows:64px minmax(0,1fr);
+  background:var(--bg);
+  color:var(--text);
+  font:14px/1.55 var(--sans)
+}
+button,input,textarea,select {
+  font:inherit
+}
+button {
+  cursor:pointer;
+  color:inherit;
+  border:0;
+  background:none
+}
+button:disabled {
+  opacity:.38;
+  cursor:default
+}
+button:focus-visible,canvas:focus-visible,[tabindex]:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
+  outline:2px solid var(--mint);
+  outline-offset:2px
+}
+.mono,.eyebrow,.descriptor {
+  font-family:var(--mono)
+}
+.top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 clamp(18px,3vw,50px);
+  z-index:2;
+  background:#0b1018
+}
+.top {
+  border-bottom:1px solid #222e38
+}
+.brand,.header-right,.offline,.sceneTools,.wh,.eyebrow,.row,.wTitle,.actions,.winfoot {
+  display:flex;
+  align-items:center
+}
+.brand {
+  gap:12px;
+  color:var(--mint)
+}
+.brand strong {
+  color:#edf4f2;
+  font-family:Arial,var(--sans);
+  font-size:24px;
+  letter-spacing:-1.2px
+}
+.edition {
+  color:#91a3af;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-left:4px
+}
+.header-right {
+  gap:14px
+}
+.offline {
+  gap:8px;
+  font-size:12px;
+  color:#bdccc9
+}
+.offline i {
+  display:inline-block;
+  background:var(--mint);
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  box-shadow:0 0 9px #69dec778
+}
+.header-rule,.vsep {
+  height:18px;
+  width:1px;
+  background:var(--line)
+}
+.iconBtn {
+  width:30px;
+  height:30px;
+  display:inline-grid;
+  place-items:center;
+  color:#adbdc8;
+  border-radius:5px;
+  font-size:17px;
+  line-height:1
+}
+.iconBtn:hover,.iconBtn:focus-visible {
+  background:#22313b;
+  color:white
+}
+.icon {
+  display:inline-block;
+  vertical-align:middle;
+  flex-shrink:0
+}
+button .icon { pointer-events:none }
+#world {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background:radial-gradient(ellipse at 40% 43%,#172733 0%,#101822 35%,#090e16 67%,#080c13 100%)
+}
+#stars {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none
+}
+#stage {
+  position:absolute;
+  inset:0
+}
+#sphere {
+  display:block;
+  width:100%;
+  height:100%;
+  touch-action:none;
+  cursor:grab
+}
+#sphere:active {
+  cursor:grabbing
+}
+.intro {
+  position:absolute;
+  top:clamp(20px,4.1vh,46px);
+  left:clamp(22px,3.5vw,60px);
+  pointer-events:none
+}
+.eyebrow,.descriptor {
+  font-size:10px;
+  letter-spacing:1.65px;
+  font-weight:600
+}
+.eyebrow {
+  gap:9px;
+  color:var(--mint)
+}
+.eyebrow small {
+  color:#7d8d98;
+  font-size:inherit
+}
+.line {
+  width:22px;
+  height:2px;
+  background:var(--mint)
+}
+.intro h1 {
+  margin:9px 0 4px;
+  font-size:clamp(28px,3.1vw,49px);
+  line-height:1.18;
+  letter-spacing:.02em;
+  font-weight:650
+}
+.intro h1 span {
+  color:var(--mint)
+}
+.intro p {
+  color:#9eafbc;
+  margin:8px 0;
+  font-size:13px
+}
+.sceneTools {
+  position:absolute;
+  bottom:clamp(14px,3.5vh,38px);
+  left:50%;
+  transform:translateX(-50%);
+  gap:1px;
+  background:#0b121cdd;
+  border:1px solid #2e3d49;
+  border-radius:7px;
+  padding:3px;
+  box-shadow:0 4px 15px #0002
+}
+.sceneTools .iconBtn {
+  width:26px;
+  height:24px
+}
+.sceneTools output {
+  width:40px;
+  text-align:center;
+  color:#c8d8de;
+  font-size:10px
+}
+.sceneTools .vsep {
+  height:13px;
+  margin:0 2px
+}
+#inspector {
+  position:absolute;
+  right:clamp(18px,2.7vw,48px);
+  width:clamp(270px,21.4vw,340px);
+  top:47%;
+  transform:translateY(-50%);
+  border:1px solid #34434e;
+  border-radius:12px;
+  background:linear-gradient(135deg,#16202c,#101721 70%);
+  box-shadow:0 18px 60px #0006;
+  overflow:hidden;
+  --t:var(--mint)
+}
+#inspector[hidden],.faceTile[hidden] { display:none }
+#previewArt {
+  position:relative;
+  margin:12px 12px 0;
+  height:clamp(130px,21vh,195px);
+  overflow:hidden;
+  border-radius:6px;
+  background:#0d141e;
+  box-shadow:inset 0 0 0 1px #2a3947;
+  pointer-events:none
+}
+#faceThumbnails {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  isolation:isolate
+}
+.faceTile {
+  position:absolute;
+  left:0;
+  top:0;
+  width:320px;
+  height:200px;
+  overflow:hidden;
+  border-radius:5px;
+  background:color-mix(in srgb,var(--t) 10%,#101923);
+  transform-origin:0 0;
+  pointer-events:none;
+  backface-visibility:hidden
+}
+.windowView.miniature,#parkedViews>.windowView {
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:#111923
+}
+.miniature {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform-origin:center;
+  pointer-events:none
+}
+#parkedViews {
+  position:fixed;
+  left:-10000px;
+  top:0;
+  visibility:hidden;
+  contain:layout style;
+  pointer-events:none
+}
+#parkedViews .deskArt * { animation-play-state:paused }
+#inspector { z-index:2 }
+.insbody .primary { margin-top:12px }
+.art {
+  height:clamp(117px,17vh,167px);
+  position:relative;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--t) 25%,#1a2531);
+  background-color:#0f1c24;
+  background-image:linear-gradient(#8ce5d009 1px,transparent 1px),linear-gradient(90deg,#8ce5d009 1px,transparent 1px),radial-gradient(ellipse at center,color-mix(in srgb,var(--t) 13%,#122329),transparent 72%);
+  background-size:14px 14px,14px 14px,100% 100%
+}
+.art:before,.art:after {
+  position:absolute;
+  z-index:2;
+  color:var(--t);
+  font:8px var(--mono);
+  letter-spacing:1px;
+  opacity:.8
+}
+.art:before {
+  content:attr(data-label);
+  top:8px;
+  left:8px
+}
+.art:after {
+  content:"＋";
+  bottom:5px;
+  right:7px
+}
+.deskArt {
+  height:100%;
+  max-width:100%;
+  width:auto;
+  filter:drop-shadow(0 6px 6px #0004)
+}
+.deskArt .terminal {
+  animation:blink 1.6s steps(2,end) infinite
+}
+.deskArt .operator {
+  transform-box:fill-box;
+  transform-origin:center bottom;
+  animation:typeAtDesk 2.2s steps(2,end) infinite
+}
+.insbody {
+  padding:16px 18px 18px
+}
+.descriptor {
+  letter-spacing:1.6px;
+  color:var(--t);
+  font-size:9px
+}
+.insbody h2,.content h3,dialog h2 {
+  margin:4px 0 7px;
+  font-weight:620;
+  letter-spacing:.02em
+}
+.insbody h2 {
+  font-size:24px
+}
+.insbody p {
+  margin:0;
+  color:#a5b6c3;
+  font-size:13px;
+  min-height:40px
+}
+.primary,.smallbtn,.tabBtn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-weight:600;
+  border-radius:6px
+}
+.primary {
+  width:100%;
+  color:#10221e;
+  background:var(--t,var(--mint));
+  padding:10px 14px;
+  font-size:13px
+}
+.primary:hover {
+  filter:brightness(1.08)
+}
+.smallbtn,.tabBtn {
+  padding:5px 9px;
+  color:var(--text);
+  border:1px solid #354450;
+  background:#19252e;
+  font-size:12px
+}
+.smallbtn:hover,.tabBtn:hover {
+  border-color:var(--t,var(--mint))
+}
+#layer {
+  position:absolute;
+  inset:0;
+  z-index:5;
+  pointer-events:none
+}
+.win {
+  --resize-offset:-3px;
+  --resize-edge:10px;
+  --resize-corner:18px;
+  --resize-inset:calc(var(--resize-corner) + var(--resize-offset));
+  position:absolute;
+  pointer-events:auto;
+  display:flex;
+  flex-direction:column;
+  overflow:visible;
+  background:#111923;
+  border:1px solid #42515e;
+  border-radius:9px;
+  box-shadow:0 12px 31px #0008
+}
+.win.active {
+  border-color:var(--t);
+  box-shadow:0 8px 32px #0008
+}
+.win[data-snap]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.win[data-snap~="left"]::after { border-left-color: var(--mint) }
+.win[data-snap~="right"]::after { border-right-color: var(--mint) }
+.win[data-snap~="top"]::after { border-top-color: var(--mint) }
+.win[data-snap~="bottom"]::after { border-bottom-color: var(--mint) }
+.win.bump {
+  border-color:#ffb38c
+}
+.wh {
+  border-radius:8px 8px 0 0;
+  gap:8px;
+  min-height:37px;
+  padding:0 8px 0 11px;
+  user-select:none;
+  touch-action:none;
+  cursor:grab;
+  border-bottom:1px solid #2a3844;
+  background:#18222d
+}
+.wh:active {
+  cursor:grabbing
+}
+.grip {
+  color:#788b96;
+  letter-spacing:-3px;
+  margin-right:3px
+}
+.wTitle {
+  font-weight:570;
+  font-size:12px;
+  gap:6px;
+  flex:1
+}
+.wTitle .icon {
+  color:var(--t)
+}
+.wh .iconBtn {
+  width:24px;
+  height:24px
+}
+.content {
+  overflow:auto;
+  flex:1;
+  min-height:0;
+  scrollbar-width:thin;
+  scrollbar-color:#3b4d59 transparent;
+  padding:13px
+}
+/* Leave the content scrollbar just inside the draggable right edge. */
+.win > .content { margin-inline-end:calc(var(--resize-edge) + var(--resize-offset)) }
+.winfoot {
+  justify-content:space-between;
+  min-height:20px;
+  padding:0 20px 0 10px;
+  font:8px var(--mono);
+  letter-spacing:1px;
+  color:#8193a0;
+  border-top:1px solid #25323d
+}
+/* The hit area extends across the painted border into the existing gutter. */
+.resize {
+  position:absolute;
+  z-index:1;
+  padding:0;
+  touch-action:none;
+  user-select:none;
+  color:var(--t);
+  background:transparent
+}
+.resize[data-resize*="n"] { top:var(--resize-offset) }
+.resize[data-resize*="s"] { bottom:var(--resize-offset) }
+.resize[data-resize*="e"] { right:var(--resize-offset) }
+.resize[data-resize*="w"] { left:var(--resize-offset) }
+.resize[data-resize="n"],.resize[data-resize="s"] {
+  left:var(--resize-inset);
+  right:var(--resize-inset);
+  height:var(--resize-edge);
+  cursor:ns-resize
+}
+.resize[data-resize="w"],.resize[data-resize="e"] {
+  top:var(--resize-inset);
+  bottom:var(--resize-inset);
+  width:var(--resize-edge);
+  cursor:ew-resize
+}
+.resize[data-resize="nw"],.resize[data-resize="se"],
+.resize[data-resize="ne"],.resize[data-resize="sw"] {
+  width:var(--resize-corner);
+  height:var(--resize-corner)
+}
+.resize[data-resize="nw"],.resize[data-resize="se"] { cursor:nwse-resize }
+.resize[data-resize="ne"],.resize[data-resize="sw"] { cursor:nesw-resize }
+
+.resize::after {
+  content:"";
+  position:absolute;
+  width:8px;
+  height:8px;
+  border:0 solid currentColor;
+  opacity:.37;
+  pointer-events:none
+}
+.resize[data-resize*="n"]::after { top:4px; border-top-width:2px }
+.resize[data-resize*="s"]::after { bottom:4px; border-bottom-width:2px }
+.resize[data-resize*="w"]::after { left:4px; border-left-width:2px }
+.resize[data-resize*="e"]::after { right:4px; border-right-width:2px }
+.resize[data-resize="n"]::after,.resize[data-resize="s"]::after {
+  width:24px; height:0; left:50%; transform:translateX(-50%)
+}
+.resize[data-resize="w"]::after,.resize[data-resize="e"]::after {
+  width:0; height:24px; top:50%; transform:translateY(-50%)
+}
+.resize[data-resize="nw"]::after { border-top-left-radius:6px }
+.resize[data-resize="ne"]::after { border-top-right-radius:6px }
+.resize[data-resize="sw"]::after { border-bottom-left-radius:6px }
+.resize[data-resize="se"]::after { border-bottom-right-radius:6px }
+.resize:is(:hover,:active,:focus-visible)::after { opacity:1 }
+.resize:focus-visible { outline-offset:-2px }
+
+@media (pointer:coarse) {
+  .win { --resize-edge:14px; --resize-corner:22px }
+}
+.windowView .content h3 {
+  font-size:16px
+}
+.helptext,.smallnote {
+  font-size:11px;
+  color:#a1b2bf
+}
+.controls,.actions {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap
+}
+.tabs {
+  display:flex;
+  gap:5px;
+  margin-bottom:8px
+}
+.tabBtn[aria-pressed=true] {
+  color:var(--t);
+  border-color:var(--t)
+}
+.actors {
+  display:flex;
+  gap:6px
+}
+.deskBtn {
+  min-width:0;
+  flex:1;
+  padding:0;
+  border-radius:5px
+}
+.deskBtn .art {
+  height:122px
+}
+.deskBtn:hover .art,.deskBtn:focus .art {
+  border-color:var(--t)
+}
+.hint {
+  margin:8px 0 1px;
+  color:#b4c4c9;
+  font-size:12px
+}
+.trow,.talkrow {
+  display:flex;
+  gap:9px;
+  align-items:center;
+  padding:8px 7px;
+  border-bottom:1px solid #26343f;
+  text-align:left;
+  width:100%;
+  font-size:12px
+}
+.trow:hover,.talkrow:hover {
+  background:#1d2b36
+}
+.trow em,.talkrow em {
+  font:9px var(--mono);
+  color:#91a6b4;
+  font-style:normal;
+  margin-left:auto
+}
+.evidence {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:11px/1.55 var(--mono);
+  background:#0b121b;
+  border:1px solid #293741;
+  border-radius:5px;
+  padding:8px;
+  color:#bcd7cb
+}
+.talkrow b,.talkrow small {
+  display:block
+}
+.talkrow small {
+  font-size:10px;
+  color:#91a4b2
+}
+.talkrow b {
+  font-size:12px
+}
+.talkrow[aria-current=true] {
+  background:#202938
+}
+.chatLog {
+  display:flex;
+  flex-direction:column;
+  gap:7px
+}
+.msg {
+  max-width:95%;
+  font-size:12px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#1b2933;
+  border-radius:7px;
+  padding:7px 9px
+}
+.msg.me {
+  background:#343038;
+  align-self:flex-end
+}
+.composer {
+  display:flex;
+  gap:6px;
+  margin-top:10px
+}
+.composer input,.setting select {
+  border:1px solid #384856;
+  border-radius:5px;
+  background:#0c141d;
+  padding:6px;
+  color:#e8f0f1;
+  min-width:0
+}
+.composer input {
+  flex:1;
+  font-size:12px
+}
+.composer button {
+  color:var(--t)
+}
+.setting {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:9px 0;
+  border-bottom:1px solid #25323d;
+  font-size:12px
+}
+.setting input {
+  accent-color:var(--mint)
+}
+.setting select {
+  max-width:126px;
+  font-size:11px
+}
+#ghost {
+  pointer-events:none;
+  position:absolute;
+  z-index:6;
+  border:1px dashed var(--mint);
+  border-radius:9px;
+  background:#78e8c915;
+  color:#d5fff2;
+  display:grid;
+  place-content:center;
+  font-size:12px;
+  font-weight:600
+}
+#ghost[hidden] {
+  display:none
+}
+#toast {
+  position:absolute;
+  left:50%;
+  top:12px;
+  transform:translate(-50%,-5px);
+  padding:7px 14px;
+  border:1px solid #50656e;
+  border-radius:6px;
+  background:#111c25;
+  opacity:0;
+  transition:.15s;
+  pointer-events:none;
+  z-index:7;
+  max-width:90%;
+  font-size:12px
+}
+#toast.show {
+  opacity:1;
+  transform:translate(-50%,0)
+}
+dialog {
+  width:min(420px,90vw);
+  border:1px solid #536573;
+  border-radius:10px;
+  background:#131e28;
+  color:var(--text);
+  padding:23px
+}
+dialog::backdrop {
+  background:#030810aa
+}
+dialog p {
+  color:#adbfcb;
+  font-size:13px
+}
+dialog .primary {
+  margin-top:8px
+}
+@keyframes blink {
+  50% {
+    opacity:.38
+  }
+}
+@keyframes typeAtDesk {
+  50% {
+    transform:translateY(-1px)
+  }
+}
+@media(max-width:1000px) {
+  #inspector { width:223px; right:14px }
+  .intro { left:22px }
+  .header-right { gap:10px }
+}
+@media(max-width:740px) {
+  body { grid-template-rows:52px minmax(0,1fr) }
+  .top { padding:0 14px }
+  .brand strong { font-size:20px }
+  .brand,.header-right { gap:7px }
+  .brand svg { width:27px }
+  .edition,.eyebrow { font-size:8px }
+  .intro { top:12px; left:16px }
+  .intro h1 { font-size:25px; margin:4px 0 }
+  .intro p { font-size:11px; margin:2px 0 }
+  .offline { font-size:10px }
+  #inspector {
+    top:92px; left:12px; right:12px; width:auto; transform:none;
+    display:grid; grid-template-columns:35% 1fr; align-items:center; border-radius:9px
+  }
+  #previewArt { height:96px; margin:8px }
+  .insbody { padding:8px 10px 8px 3px }
+  .insbody h2 { font-size:16px; margin:0 0 2px }
+  .insbody p { min-height:0; font-size:11px; line-height:1.4 }
+  .insbody .primary { width:auto; margin-top:5px; padding:3px 9px; font-size:11px }
+}
+@media(max-height:620px) and (min-width:741px) {
+  .intro { top:13px }
+  .intro h1 { font-size:28px }
+  .intro p { margin:2px 0 }
+  #inspector { width:220px }
+  #previewArt { height:100px }
+  .insbody { padding:8px 13px 10px }
+  .insbody p { min-height:0 }
+}
+@media(max-height:620px) and (max-width:600px) {
+  #inspector { top:78px }
+  #previewArt { height:67px }
+  .intro h1 { font-size:21px; margin:2px 0 }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::after {
+    scroll-behavior:auto!important;
+    transition-duration:0s!important
+  }
+  .deskArt * {
+    animation:none!important
+  }
+}
+
+/* 每个窗口的布局取决于自身宽高比，规则切换时保留同一棵 DOM 和输入状态。 */
+.reviewBtn {
+  font-size:11px;
+  color:#b9cbd3;
+  white-space:nowrap;
+  padding:4px 7px;
+  border:1px solid #33434f;
+  border-radius:5px
+}
+.reviewBtn:hover {
+  color:var(--mint);
+  border-color:var(--mint)
+}
+.ratioRow {
+  display:grid;
+  grid-template-columns:minmax(90px,1.5fr) repeat(3,1fr);
+  gap:5px;
+  align-items:center;
+  padding:8px 0;
+  border-top:1px solid #2d3b46
+}
+.ratioRow>span {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px
+}
+.ratioRow svg {
+  color:var(--t)
+}
+.ratioRow a {
+  color:#b7e9dc;
+  border:1px solid #35454e;
+  text-align:center;
+  text-decoration:none;
+  font-size:12px;
+  border-radius:4px;
+  padding:4px 0
+}
+.ratioRow a:hover,.ratioRow a:focus-visible {
+  background:#213a3b
+}
+.win .wh,.win .winfoot {
+  flex-shrink:0
+}
+.listIntro>.smallnote,.sessionPeek {
+  display:none
+}
+.sessionPeek {
+  border-left:2px solid var(--t);
+  padding:2px 12px;
+  min-width:0;
+  overflow:auto
+}
+.sessionPeek strong {
+  display:block;
+  font-size:14px;
+  margin-top:3px
+}
+.sessionPeek p {
+  font-size:12px;
+  color:#c4d0d7;
+  margin:4px 0
+}
+.sessionPeek>span {
+  color:#96a7b4;
+  font-size:10px
+}
+.content>* {
+  min-width:0
+}
+.talkrow>span {
+  min-width:0
+}
+.content .sessions,.chatHead,.prefControls,.prefActions,.officeNote,.traceEvents {
+  min-width:0
+}
+.content h3,.talkrow b,.wTitle,.smallnote {
+  overflow-wrap:anywhere
+}
+.composer {
+  min-width:0
+}
+.wh,.tabBtn,.setting,.status {
+  -webkit-tap-highlight-color:transparent
+}
+.windowView[data-layout=wide] .content {
+  padding:7px 10px
+}
+.windowView[data-layout=wide] .wh {
+  min-height:29px
+}
+.windowView[data-layout=wide] .winfoot {
+  min-height:15px
+}
+.windowView[data-layout=wide] .content h3 {
+  font-size:14px;
+  margin:1px 0 4px
+}
+.windowView[data-layout=wide] .descriptor {
+  font-size:8px
+}
+.windowView[data-layout=wide] .content .smallnote {
+  font-size:10px
+}
+.windowView[data-id=list][data-layout=wide] .content {
+  display:grid;
+  grid-template-columns:minmax(74px,.45fr) minmax(146px,1.22fr) minmax(92px,1.15fr);
+  gap:10px;
+  align-items:stretch
+}
+.windowView[data-layout=wide] .listIntro>.smallnote {
+  display:block
+}
+.windowView[data-layout=wide] .sessions {
+  display:flex;
+  align-items:stretch;
+  gap:6px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  min-height:0
+}
+.windowView[data-layout=wide] .talkrow {
+  width:auto;
+  flex:1;
+  min-width:40px;
+  min-height:0;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:4px 2px;
+  border:1px solid #354451;
+  border-radius:5px;
+  overflow:hidden
+}
+.windowView[data-layout=wide] .talkrow[aria-current=true] {
+  border-color:var(--t)
+}
+.windowView[data-layout=wide] .talkrow>svg,.windowView[data-layout=wide] .talkrow small,.windowView[data-layout=wide] .talkrow em {
+  display:none
+}
+.windowView[data-layout=wide] .talkrow>span {
+  height:100%;
+  display:flex;
+  align-items:center
+}
+.windowView[data-layout=wide] .talkrow b {
+  font-size:12px;
+  line-height:1.05;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  max-height:100%;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap
+}
+.windowView[data-layout=wide] .sessionPeek,.windowView[data-layout=tall] .sessionPeek {
+  display:block
+}
+.windowView[data-id=office][data-layout=wide] .content {
+  display:grid;
+  grid-template-columns:minmax(54px,.35fr) minmax(96px,1.2fr) minmax(94px,1fr);
+  gap:10px;
+  align-items:stretch
+}
+.windowView[data-layout=wide] .officeNav {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  margin:0
+}
+.windowView[data-layout=wide] .tabBtn {
+  padding:3px 5px
+}
+.windowView[data-layout=wide] .actors {
+  overflow:auto
+}
+.windowView[data-layout=wide] .deskBtn .art {
+  height:100%;
+  min-height:60px;
+  max-height:145px
+}
+.windowView[data-layout=wide] .officeNote {
+  align-self:center
+}
+.windowView[data-layout=wide] .traceEvents,.windowView[data-layout=wide] .evidence {
+  overflow:auto;
+  margin:0;
+  min-height:0
+}
+.windowView[data-layout=wide] .trow {
+  padding:4px;
+  gap:4px;
+  font-size:11px
+}
+.windowView[data-layout=wide] .trow em {
+  display:none
+}
+.windowView[data-kind=chat][data-layout=wide] .content {
+  display:grid;
+  grid-template-columns:minmax(72px,.63fr) minmax(90px,1.8fr) minmax(84px,1fr);
+  gap:10px;
+  align-items:stretch
+}
+.windowView[data-layout=wide] .chatHead {
+  align-self:center
+}
+.windowView[data-layout=wide] .chatLog,.windowView[data-layout=tall] .chatLog {
+  overflow:auto;
+  min-height:0;
+  padding-right:4px
+}
+.windowView[data-layout=wide] .composer {
+  align-self:center;
+  flex-wrap:wrap;
+  margin:0
+}
+.windowView[data-layout=wide] .composer input {
+  width:100%;
+  flex:1 1 70px
+}
+.windowView[data-layout=wide] .composer button {
+  margin-left:auto;
+  padding:4px 8px
+}
+.windowView[data-id=settings][data-layout=wide] .content {
+  display:grid;
+  grid-template-columns:minmax(68px,.48fr) minmax(155px,1.7fr) minmax(72px,.8fr);
+  gap:8px;
+  align-items:center
+}
+.windowView[data-layout=wide] .prefControls {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  height:100%;
+  align-items:center
+}
+.windowView[data-layout=wide] .setting {
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  padding:3px 4px;
+  gap:5px;
+  min-width:0;
+  border-bottom:0;
+  border-left:1px solid #31414d;
+  font-size:11px
+}
+.windowView[data-layout=wide] .setting select {
+  max-width:100%
+}
+.windowView[data-layout=wide] .prefActions .smallnote {
+  margin:0 0 4px;
+  font-size:10px;
+  line-height:1.3
+}
+.windowView[data-layout=tall] .content {
+  padding:12px 10px
+}
+.windowView[data-layout=tall] .listIntro>.smallnote {
+  display:block
+}
+.windowView[data-layout=tall] .sessions {
+  display:grid;
+  gap:7px;
+  margin:12px 0
+}
+.windowView[data-layout=tall] .talkrow {
+  align-items:flex-start;
+  border:1px solid #33424e;
+  border-radius:5px;
+  padding:8px 6px
+}
+.windowView[data-layout=tall] .talkrow[aria-current=true] {
+  border-color:var(--t)
+}
+.windowView[data-layout=tall] .talkrow>svg {
+  margin-top:3px
+}
+.windowView[data-layout=tall] .talkrow em {
+  white-space:nowrap;
+  font-size:8px
+}
+.windowView[data-layout=tall] .sessionPeek {
+  padding:4px 8px
+}
+.windowView[data-layout=tall] .actors {
+  flex-direction:column
+}
+.windowView[data-layout=tall] .deskBtn .art {
+  height:144px
+}
+.windowView[data-layout=tall] .officeNote {
+  margin-top:12px
+}
+.windowView[data-layout=tall] .trow {
+  align-items:flex-start
+}
+.windowView[data-layout=tall] .evidence {
+  margin-top:12px
+}
+.windowView[data-kind=chat][data-layout=tall] .content {
+  display:grid;
+  grid-template-rows:auto minmax(36px,1fr) auto;
+  gap:8px
+}
+.windowView[data-layout=tall] .chatLog {
+  justify-content:flex-start
+}
+.windowView[data-layout=tall] .composer {
+  margin:0
+}
+.windowView[data-layout=tall] .msg {
+  max-width:100%
+}
+.windowView[data-layout=tall] .setting {
+  flex-direction:column;
+  align-items:flex-start;
+  gap:5px
+}
+.windowView[data-layout=tall] .prefActions {
+  margin-top:15px
+}
+.windowView[data-layout=tall] .setting select {
+  width:100%
+}
+@media(max-width:460px) {
+  .reviewBtn {
+    font-size:10px;
+    padding:3px 4px
+  }
+  .edition,.header-rule {
+    display:none
+  }
+  .top {
+    padding:0 10px
+  }
+  .header-right {
+    gap:5px
+  }
+}
+@media(max-height:440px) and (min-width:600px) {
+  body { grid-template-rows:38px minmax(0,1fr) }
+  .top { padding:0 14px }
+  .brand strong { font-size:17px }
+  .brand svg { width:24px; height:24px }
+  .intro { top:9px; left:14px }
+  .intro h1 { font-size:19px; margin:2px 0 }
+  .intro .eyebrow,.intro p { display:none }
+  #inspector { top:50%; right:10px; left:auto; bottom:auto; width:190px; transform:translateY(-50%); }
+  #previewArt { height:80px }
+  .insbody { padding:8px 11px 10px }
+  .insbody h2 { font-size:16px }
+  .insbody p { font-size:11px }
+  .insbody .primary { padding:4px 9px }
+
+}
+.talkrow .shortLabel,.windowView[data-layout=wide] .talkrow .longLabel {
+  display:none
+}
+.windowView[data-layout=wide] .talkrow .shortLabel {
+  display:inline
+}
+.windowView[data-layout=wide] .talkrow b {
+  letter-spacing:.1em
+}
+
+.createConversation,.mapTools select,.traceHead select {
+  border:1px solid #45655e;
+  border-radius:5px;
+  background:#162925;
+  color:#c5f2de;
+  font:inherit;
+}
+.createConversation { padding:5px 10px; font-weight:600; font-size:12px; white-space:nowrap; }
+.createConversation:hover,.createConversation:focus-visible { border-color:#9ce5c9; }
+button:disabled { opacity:.52; cursor:default; }
+.chatActions,.traceHead,.mapTools,.mapFooter,.plot header { display:flex; align-items:center; gap:7px; }
+.chatActions { flex-wrap:wrap; margin:5px 0; }
+.chatActions button,.listIntro .smallbtn { font-size:11px; }
+.textButton { color:#b0bdc8; background:transparent; font-size:11px; padding:3px 4px; }
+.textButton:hover { color:#fff; }
+.wTitle { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.windowView[data-id=office] .content[data-office=map] {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(66px,1fr) auto;
+  gap:6px; padding:8px; overflow:auto;
+}
+.mapTools { justify-content:space-between; flex-wrap:wrap; row-gap:3px; }
+.mapTools strong,.traceHead strong { font-size:13px; }
+.mapTools label { font-size:10px; color:#a7b9c3; display:flex; align-items:center; gap:4px; }
+.mapTools select,.traceHead select { font-size:11px; max-width:145px; padding:3px; }
+.mapFooter { justify-content:space-between; color:#9eb3bc; font-size:10px; }
+.mapViewport {
+  position:relative; overflow:hidden; isolation:isolate; min-height:66px; border:1px solid #31494c;
+  border-radius:5px; background-color:#101d22;
+  background-image:radial-gradient(#344849 1px, transparent 1.2px); background-size:15px 15px;
+  cursor:grab; touch-action:none; user-select:none;
+}
+.mapViewport.dragging { cursor:grabbing; }
+.plotWorld { position:absolute; left:50%; top:50%; width:0; height:0; }
+.plot {
+  position:absolute; transform:translate(-50%,-50%); width:208px; height:140px; box-sizing:border-box;
+  border:4px double color-mix(in srgb,var(--plot) 69%,#284449); border-radius:3px;
+  background:repeating-linear-gradient(0deg,transparent 0 11px,#b4cac109 11px 12px),
+    repeating-linear-gradient(90deg,transparent 0 11px,#b4cac109 11px 12px),#1a2b2c;
+  box-shadow:0 3px 0 #0a171a, inset 0 0 0 3px #344c461f; padding:6px 8px;
+}
+.plot::before,.plot::after {
+  content:""; position:absolute; pointer-events:none; inset:-5px -5px auto;
+  height:8px; background:repeating-linear-gradient(90deg,var(--plot) 0 3px,transparent 3px 25px);
+  border-left:3px solid var(--plot); border-right:3px solid var(--plot);
+}
+.plot::after { top:auto; bottom:-5px; }
+.plot header { justify-content:space-between; color:var(--plot); padding-left:2px; }
+.plot header strong { text-overflow:ellipsis; overflow:hidden; white-space:nowrap; font-size:12px; }
+.openPlotChat { padding:2px 5px; border-radius:3px; color:var(--plot); }
+.openPlotChat:hover,.plotDesk:hover { background:#e0fff112; }
+.plotDesks { display:flex; height:calc(100% - 23px); align-items:center; justify-content:center; gap:4px; }
+.plotDesk { display:grid; grid-template-rows:minmax(0,1fr) auto; height:100%; min-width:0; flex:1;
+  padding:0; border-radius:5px; color:#d0e4de; font-size:9px; }
+.plotDesk .art { height:100%; min-height:0; padding:0; border:0; background:none; }
+.plotDesk .art::before,.plotDesk .art::after { display:none; }
+.plotDesk .deskArt { display:block; width:100%; height:100%; }
+.emptyPlot { color:#a1b4b1; font-size:11px; }
+.windowView[data-id=office] .content[data-office=trace] { display:block; }
+.traceHead { flex-wrap:wrap; margin-bottom:7px; }
+.traceHead select { max-width:100%; }
+.trow[aria-current=true] { color:#b3edda; border-color:#619a89; }
+.windowView[data-id=office][data-layout=wide] .content[data-office=map] {
+  grid-template-columns:minmax(70px,.31fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto;
+}
+.windowView[data-layout=wide] .mapTools { flex-direction:column; justify-content:center; align-items:stretch; }
+.windowView[data-layout=wide] .mapTools label { flex-wrap:wrap; }
+.windowView[data-layout=wide] .mapTools select { max-width:100%; }
+.windowView[data-layout=wide] .mapViewport { grid-column:2; grid-row:1/3; }
+.windowView[data-layout=wide] .mapFooter span:first-child { display:none; }
+.windowView[data-id=office][data-layout=wide] .content[data-office=trace] {
+  display:grid; grid-template-columns:minmax(82px,.65fr) minmax(96px,1fr) minmax(96px,1fr);
+}
+.windowView[data-layout=wide] .traceHead { flex-direction:column; align-items:stretch; flex-wrap:nowrap; overflow:auto; }
+.windowView[data-layout=wide] .chatHead { align-self:stretch; overflow:auto; }
+.windowView[data-layout=tall] .mapTools label,.windowView[data-layout=tall] .mapTools select { max-width:100%; }
+@media (max-width:460px) {
+  .createConversation { font-size:11px; padding:4px; }
+  .header-right .offline,.brand .edition { display:none; }
+}
+</style></head>
+<body><header class="top"><div class="brand"><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><circle cx="18" cy="18" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="18" cy="18" rx="16" ry="5.7" transform="rotate(-32 18 18)" fill="none" stroke="currentColor" stroke-width="1.65"/><circle cx="28.7" cy="8.2" r="2.4" fill="currentColor"/></svg><strong>LiteAgent</strong><span class="edition mono">/ ORBIT</span></div><div class="header-right"><button id="newConversation" class="createConversation" type="button">＋ 新建对话</button><span class="offline"><i></i>本地离线</span><span class="header-rule"></span><button id="review" class="reviewBtn" aria-label="审阅窗口比例" title="审阅窗口比例">比例审阅</button><button id="help" class="iconBtn" aria-label="操作指南" title="操作指南">?</button><button id="topSettings" class="iconBtn" aria-label="打开设置" title="打开设置"></button></div></header>
+<main id="world" aria-label="轨道工作台"><canvas id="stars" aria-hidden="true"></canvas><section id="stage" aria-label="页面轨道"><canvas id="sphere" tabindex="0" aria-label="页面球。方向键转动，加减键缩放，数字一至四选择页面，Esc 取消选中。"></canvas><div id="faceThumbnails" inert aria-hidden="true"></div>
+<div class="intro"><div class="eyebrow"><span class="line"></span>ORBITAL WORKSPACE <small>/ 01</small></div><h1>轨道工作台<span>.</span></h1><p id="orbitHint" role="status">选择页面预览，拖出页面以悬挂窗口。</p></div>
+<div class="sceneTools"><button id="anim" class="iconBtn" aria-label="暂停自转"></button><span class="vsep"></span><button id="zoomOut" class="iconBtn" aria-label="缩小球体">−</button><output id="zoomLabel" class="mono">100%</output><button id="zoomIn" class="iconBtn" aria-label="放大球体">+</button><span class="vsep"></span><button id="home" class="iconBtn" aria-label="复位视角" title="复位视角"></button></div>
+</section>
+<aside id="inspector" aria-labelledby="pgname" hidden>
+  <div id="previewArt" inert aria-hidden="true"></div>
+  <div class="insbody"><h2 id="pgname"></h2><p id="pgdesc"></p><button class="primary" id="pin"></button></div>
+</aside>
+<div id="parkedViews" inert aria-hidden="true"></div>
+<div id="layer" aria-label="悬挂窗口"></div><div id="ghost" hidden></div><div id="toast" role="status" aria-live="polite"></div></main>
+<dialog id="ratioGuide"><form method="dialog"><div class="eyebrow">LAYOUT LAB</div><h2>窗口比例审阅</h2><p>选一个示例，在单独的本地标签页里查看。当前工作台布局会保留。</p><div id="ratioChoices"></div><p class="smallnote">横长示例在桌面或横屏下更清楚。窗口会按实际可用空间选择布局。</p><button class="primary">返回工作台</button></form></dialog>
+<dialog id="manual"><form method="dialog"><div class="eyebrow">FLIGHT MANUAL</div><h2>操作指南</h2><p>单击彩色页面即可选中，球体停在当前角度。点击工作区空白处（含黑色占位页）或按 Esc 可取消选中，同时收起预览并清除浮窗高亮。窗口和草稿会保留，自动旋转开启时会恢复自转。按住页面并拖动可悬挂窗口。</p><p>拖动空白或黑色页面旋转，用滚轮或 ＋／− 调整缩放。数字 1–4 快速选页，Enter 悬挂已选页。</p><p>拖标题栏移动窗口。拖上、下、左、右任一边调整高度或宽度，拖四个角可同时调整宽高。靠近工作区边缘或相邻窗口会自动吸附，亮边表示已对齐。继续往外拉即可脱开。标题栏获得焦点后，方向键移动窗口，Shift 加方向键调整大小。用 Tab 选中边或角后，方向键可移动该边或角。</p><p>点「新建对话」会增加一个球面页面和一个围栏工区。拖动工区地图可平移，点电脑查看该次运行。每次最多放置十个对话，移出工作台后仍可从列表找回。</p><button class="primary">知道了</button></form></dialog>
+<script>
+"use strict";
+const pages=[
+ {id:"list",n:"01",name:"对话列表",en:"SESSIONS",short:"SESSIONS",t:"#b7a4ff",desc:"浏览本地对话，选中一项，继续查看对应的任务记录。",size:[330,275]},
+ {id:"office",n:"02",name:"Agent 工位",en:"AGENT STUDIO",short:"STUDIO",t:"#86edcf",desc:"拖动工区地图，点击围栏里的小人或电脑查看运行证据。",size:[475,350]},
+ {id:"chat",n:"03",name:"任务对话",en:"CONVERSATION",short:"CHAT",t:"#f1bc83",desc:"查看任务上下文与用量，在本机试写一条演示消息。",size:[355,316]},
+ {id:"settings",n:"04",name:"工作台设置",en:"PREFERENCES",short:"CONFIG",t:"#8fc3ff",desc:"调整球体自转、星空密度和工位演示，布局会保存在本机。",size:[315,283]}
+];
+const byId = Object.create(null);
+for (const page of pages) {
+  page.kind = page.id;
+  if (page.kind !== "chat") byId[page.id] = page;
+}
+const paths={list:'M5 4h14v16H5z M8 8h8 M8 12h8 M8 16h5',office:'M3 4h18v13H3z M8 21h8 M12 17v4 M7 9l2 2-2 2 M12 13h4',chat:'M3 5h18v12H9l-5 4v-4H3z M7 9h10 M7 13h6',settings:'M3 7h7 M14 7h7 M3 17h11 M18 17h3 M10 4h4v6h-4z M14 14h4v6h-4z',pin:'M5 16v3h14v-3 M12 15V4 M7 9l5-5 5 5',close:'M6 6l12 12 M18 6L6 18',home:'M3 9V4h5 M16 4h5v5 M21 15v5h-5 M8 20H3v-5 M9 12h6 M12 9v6',pause:'M8 5v14 M16 5v14',play:'M7 4l12 8-12 8z',arrow:'M5 12h14 M13 6l6 6-6 6',check:'M4 12l5 5L20 6'};
+function icon(id,size=18){return '<svg class="icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[id]+'"/></svg>'}
+const officeSvg="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"188\" viewBox=\"0 0 320 188\" fill=\"none\" class=\"deskArt\" aria-hidden=\"true\">\n<path d=\"M61 123L160 81L259 123V130L160 172L61 130V123Z\" fill=\"#163D40\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M61 123L160 81L259 123L160 165L61 123Z\" fill=\"#327974\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M94 116L177 151M111 109L194 144M127 102L210 137M144 95L227 130M94 130L177 95M111 137L194 102M127 144L210 109M144 151L227 116M77 123L160 88L243 123L160 158L77 123Z\" stroke=\"#52988A\" />\n<path d=\"M70 124L75 126M80 128L85 130M90 132L95 134M100 137L105 139M110 141L115 143M120 145L125 147M130 149L135 151M140 154L145 156M175 155V159M195 147V151M215 138V142M235 130V134\" stroke=\"#79EAC9\" />\n<path d=\"M106 101L113 104V132L106 135V101ZM207 103L214 100V131L207 134V103Z\" fill=\"#163D40\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M157 122L164 125V153L157 150V122Z\" fill=\"#245956\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M99 91L164 118L223 93V101L164 127L99 100V91Z\" fill=\"#163D40\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M99 91L158 66L223 93L164 118L99 91Z\" fill=\"#327974\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M103 92L164 117L219 94\" stroke=\"#79EAC9\" />\n<path d=\"M132 91L145 85L160 91L147 97L132 91Z\" fill=\"#639E8E\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M142 80L150 83V91L145 93L142 91V80Z\" fill=\"#A7D9BF\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M116 43L129 37L179 56V85L166 92L116 72V43Z\" fill=\"#639E8E\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M116 43L166 62V92L116 73V43Z\" fill=\"#A7D9BF\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M116 43L129 37L179 56L166 62L116 43Z\" fill=\"#79EAC9\" stroke=\"#0B1822\" />\n<path d=\"M122 51L160 66V83L122 69V51Z\" fill=\"#102A30\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M127 57L151 66M127 62L146 69M127 67L140 72\" stroke-width=\"2\" stroke=\"#79EAC9\" class=\"terminal\" />\n<path d=\"M171 66L175 64M171 71L175 69M171 76L175 74\" stroke-width=\"2\" stroke=\"#327974\" />\n<path d=\"M156 84L160 86V88L156 86V84Z\" fill=\"#E9AC64\" stroke=\"#0B1822\" />\n<path d=\"M141 99L160 91L183 100L164 109L141 101V99Z\" fill=\"#638E82\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M141 99L160 91L183 100L164 107L141 99Z\" fill=\"#A7D9BF\" stroke=\"#0B1822\" />\n<path d=\"M148 98L168 105L172 100M153 96L174 103M158 94L179 101M154 96L150 100M160 97L156 102M166 99L162 104\" stroke=\"#327974\" />\n<path d=\"M200 133V148M200 148V151M200 148L184 155M200 148L217 155M200 148L207 143\" stroke-width=\"3\" stroke=\"#0B1822\" />\n<path d=\"M181 154H186V158H181V154ZM214 154H219V158H214V154ZM205 142H210V146H205V142Z\" fill=\"#0B1822\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M181 127L199 119L215 127V133L199 140L181 133V127Z\" fill=\"#245956\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M187 120L202 125L198 136L183 140L177 150L169 147L175 133L186 129L187 120Z\" fill=\"#273B40\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M169 145L177 148L176 153L168 155L160 152L162 148L169 145Z\" fill=\"#0B1822\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M197 124L208 128L204 139L194 144L189 154L181 151L186 138L195 133L197 124Z\" fill=\"#344B4A\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M181 150L189 153L188 158L180 160L172 157L175 153L181 150Z\" fill=\"#0B1822\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<g class=\"operator\"><path d=\"M185 95L195 91L207 98L211 119L205 130L185 123L180 109L185 95Z\" fill=\"#A8874F\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M187 87L196 89V98L190 101L185 96L187 87Z\" fill=\"#E9AC64\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M179 75L190 71L201 79L200 89L192 95L183 91V86L179 84V75Z\" fill=\"#D5A678\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M178 75L183 69H194L203 76V87L198 92L193 89V80L188 78L178 80V75Z\" fill=\"#09151E\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M192 82L196 81L197 86L193 88L192 82Z\" fill=\"#E9AC64\" stroke=\"#0B1822\" />\n<path d=\"M184 98L191 102L186 115L179 117L166 108L170 103L180 108L184 98Z\" fill=\"#B89658\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M170 103L165 99L159 100V104L166 109L170 103Z\" fill=\"#D5A678\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M200 101L204 117L199 122M186 118L197 123\" stroke=\"#785F3E\" />\n</g><path d=\"M204 109L217 103L223 106V124L208 131L203 128L204 109Z\" fill=\"#245956\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M208 111L219 106V122L208 127V111Z\" fill=\"#327974\" stroke=\"#0B1822\" />\n<path d=\"M77 112H96L93 127L86 130L80 125L77 112Z\" fill=\"#B88B55\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M76 109L85 105L97 110V115L87 119L76 114V109Z\" fill=\"#E9AC64\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M79 110L85 108L94 111L87 114L79 110Z\" fill=\"#163D40\" stroke=\"#0B1822\" />\n<path d=\"M86 111V87M86 101L77 93M86 105L95 96\" stroke-width=\"2\" stroke=\"#79EAC9\" />\n<path d=\"M85 98L78 96L72 89V84L79 87L84 92L85 98ZM87 104L94 103L101 96V91L94 93L88 98L87 104Z\" fill=\"#327974\" stroke-width=\"2\" stroke=\"#0B1822\" />\n<path d=\"M85 93L80 85V77L85 80L89 86V92L85 93ZM87 98L88 89L94 83L99 82L98 88L93 94L87 98Z\" fill=\"#79EAC9\" stroke-width=\"2\" stroke=\"#0B1822\" />\n</svg>";
+function officeArt(role) {
+  return '<div class="art" data-label="'+role+'">'+officeSvg+'</div>';
+}
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bound=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+let previewId = "office";
+let selectedPageId = null;
+let settings={auto:!matchMedia("(prefers-reduced-motion: reduce)").matches,stars:"标准",sub:false};
+const reviewSpec=(()=>{const m=/^(list|office|chat|settings)-(wide|tall|regular)$/.exec(new URLSearchParams(location.search).get("review")||"");return m?{id:m[1],mode:m[2]}:null})();
+let storeKey="liteagent-orbit-demo-v1";let saved={};try{if(!reviewSpec)saved=JSON.parse(localStorage.getItem(storeKey)||"{}")||{}}catch{};if(saved.settings){for(const k of ["auto","sub"])if(typeof saved.settings[k]==="boolean")settings[k]=saved.settings[k];if(["低","标准","高"].includes(saved.settings.stars))settings.stars=saved.settings.stars}
+
+
+// Each sphere tile and plot has a stable conversation owner. Slots only determine position.
+const conversationLimit = 10;
+const conversationStoreKey = "liteagent-orbit-conversations-v2";
+const conversations = new Map();
+const accentColors = ["#f1bc83", "#9cc9ef", "#b6abd8", "#98d6b1", "#e8a6a2"];
+const chatTemplate = pages.find(page => page.kind === "chat");
+let listSelection = null;
+let nextPlot = 0;
+const officeView = {mode:"map", conversationId:null, runId:null, eventId:null, x:0, y:0};
+
+function makeConversation(id, name) {
+  return {id, name, slot:null, plot:null, taskId:null, currentRunId:null, runs:[], messages:[], draft:"",
+    usage:{revision:0, limit:10000, confirmed:0, reserved:0, unknown:0}};
+}
+
+function newId(prefix) {
+  return prefix + "-" + (globalThis.crypto?.randomUUID?.() ||
+    (Date.now().toString(36) + "-" + Math.random().toString(36).slice(2)));
+}
+
+function makeRun(id, role, entries, parentRunId = null) {
+  return {id, role, parentRunId, events:entries.map(([time, title, evidence], index) =>
+    ({id:id+"-event-"+(index+1), sequence:index+1, time, title, evidence, evidenceId:id+"-ref-"+(index+1)}))};
+}
+
+function sampleConversations() {
+  const httpx = makeConversation("httpx", "HTTPX 客户端复用");
+  httpx.taskId = "task-httpx";
+  httpx.slot = 0;
+  httpx.plot = 0;
+  httpx.currentRunId = "run-httpx";
+  httpx.usage.confirmed = 1264;
+  httpx.messages = [["me","检查两次请求是否复用了同一个 HTTPX 客户端。"],["agent","两次请求共创建一个客户端。工位中的测试事件保存了离线样例回执。"]];
+  httpx.runs = [
+    makeRun("run-httpx","主 Agent",[
+      ["00:00","接收任务","R1 · HTTPX 客户端复用实验。"],
+      ["00:01","读取 client.py","R4 · src/client.py，第 24–38 行。"],
+      ["00:03","运行离线测试","R7 · pytest -q\n2 passed · exit code 0\n客户端创建次数为 1（样例回执）"],
+      ["00:05","验收完成","R1 · 已保存本次实验的测试回执。"]]),
+    makeRun("run-httpx-child","调查员",[
+      ["00:01","收到只读调查","R5 · 父运行 run-httpx。"],
+      ["00:02","读取构造位置","R4 · 读取 src/client.py。"],
+      ["00:03","回传调查报告","R5 · 返回一条带版本的源码引用给主 Agent。"]], "run-httpx")
+  ];
+  const index = makeConversation("index", "索引刷新策略");
+  index.taskId = "task-index";
+  index.currentRunId = "run-index";
+  index.usage.confirmed = 812;
+  index.messages = [["me","资料更新后，索引如何反映最新内容？"],["agent","手册已更新到 V2。请在本对话的工区查看新版引用。"]];
+  index.runs = [makeRun("run-index","主 Agent",[
+    ["00:00","核对手册版本","R7 · 手册从 V1 更新为 V2。"],
+    ["00:02","更新关键词索引","R6 · guide.md，V2，第 8–12 行（样例引用）。"]])];
+  const recovery = makeConversation("recovery", "断线恢复实验");
+  recovery.taskId = "task-recovery";
+  recovery.currentRunId = "run-recovery-2";
+  recovery.usage = {revision:1, limit:10000, confirmed:936, reserved:300, unknown:300};
+  recovery.messages = [["me","查看上一轮的恢复过程。"],["agent","已按操作编号核对 Git 合入。原模型尝试仍有 300 token 用量未知。"]];
+  recovery.runs = [
+    makeRun("run-recovery-1","主 Agent",[["00:00","等待合入回执","R7 · op-merge-recovery 已登记，连接中断。"]]),
+    makeRun("run-recovery-2","主 Agent",[["00:06","重启后核对","R1 · 沿用原任务和操作编号。"],["00:07","确认合入","R7 · 目标分支历史含已测提交 B（样例）。"]])];
+  return [httpx, index, recovery];
+}
+
+function activeConversations() {
+  return [...conversations.values()].filter(c => c.slot !== null).sort((a,b) => a.slot-b.slot);
+}
+
+function chatPageId(id) {
+  if (id === "httpx") return "chat"; // Keep the original saved window and keyboard shortcut.
+  return "chat-" + id;
+}
+
+function registerChatPage(c) {
+  const id = chatPageId(c.id);
+  byId[id] = {...chatTemplate, id, owner:c.id, name:c.name, t:accentColors[c.plot % accentColors.length],
+    desc:"打开此对话的消息、草稿与任务用量。"};
+}
+
+function saveConversations() {
+  if (reviewSpec) return;
+  try {
+    sessionStorage.setItem(conversationStoreKey, JSON.stringify({
+      conversations:[...conversations.values()], nextPlot, listSelection, officeView
+    }));
+  } catch { /* The session remains usable in memory when storage is unavailable. */ }
+}
+
+function loadConversations() {
+  let records = sampleConversations(), restored = null;
+  try {
+    const stored = !reviewSpec && JSON.parse(sessionStorage.getItem(conversationStoreKey) || "null");
+    if (stored && Array.isArray(stored.conversations) && stored.conversations.every(c =>
+      c && typeof c.id === "string" && typeof c.name === "string" && Array.isArray(c.messages) &&
+      Array.isArray(c.runs) && c.usage && typeof c.draft === "string")) {
+      records = stored.conversations;
+      restored = stored;
+    }
+  } catch { /* An old session can be reopened using the local examples. */ }
+  const usedSlots = new Set();
+  for (const c of records) {
+    if (c.slot !== null && (!Number.isInteger(c.slot) || c.slot < 0 || c.slot >= conversationLimit ||
+        usedSlots.has(c.slot) || !Number.isSafeInteger(c.plot) || c.plot < 0)) c.slot = null;
+    conversations.set(c.id,c);
+    if (c.slot !== null) { usedSlots.add(c.slot); registerChatPage(c); }
+  }
+  nextPlot = Math.max(0,...records.map(c => Number.isSafeInteger(c.plot) ? c.plot+1 : 0));
+  listSelection = conversations.has(restored?.listSelection) ? restored.listSelection : records[0]?.id;
+  const view = restored?.officeView;
+  if (view && Number.isFinite(view.x) && Number.isFinite(view.y)) {
+    officeView.x = view.x;
+    officeView.y = view.y;
+    const c = conversations.get(view.conversationId);
+    if (c && c.slot !== null) {
+      officeView.conversationId = c.id;
+      const run = visibleRuns(c).find(r => r.id === view.runId);
+      if (run) {
+        officeView.runId = run.id;
+        officeView.eventId = run.events.find(e => e.id === view.eventId)?.id ?? null;
+        officeView.mode = view.mode === "trace" ? "trace" : "map";
+      }
+    }
+  }
+  if (!officeView.conversationId) officeView.conversationId = activeConversations()[0]?.id ?? null;
+}
+
+function visibleRuns(c) {
+  return c.runs.filter(run => !run.parentRunId || settings.sub);
+}
+
+function resolveRun(scope) {
+  const c = conversations.get(scope.conversationId);
+  if (!c || !c.taskId || c.taskId !== scope.taskId) return null;
+  const run = c.runs.find(item => item.id === scope.runId);
+  return run ? {c,run} : null;
+}
+
+// Both the sample sender and any future transport must attach the original request scope.
+function acceptRunUpdate(scope, event, usage) {
+  const source = resolveRun(scope);
+  if (!source) return false;
+  const {c,run} = source;
+  let changed = false;
+  if (event && !run.events.some(prior => prior.id === event.id)) {
+    run.events.push(event);
+    run.events.sort((a,b) => a.sequence-b.sequence);
+    changed = true;
+  }
+  if (usage && usage.revision > c.usage.revision) {
+    c.usage = {...usage};
+    refreshUsage(c);
+    changed = true;
+  }
+  if (changed) {
+    if (officeView.mode === "trace" && officeView.conversationId === c.id && officeView.runId === run.id)
+      renderWindow("office");
+    saveConversations();
+  }
+  return changed;
+}
+
+loadConversations();
+
+
+/* Shared spherical geometry, also used for the editable Figma projection. */
+const TAU=2*Math.PI, counts=[4,7,9,10,9,7,4], bands=[85,57,34,12,-12,-34,-57,-85].map(v=>v*Math.PI/180);
+const tiles=[];counts.forEach((n,j)=>{for(let i=0;i<n;i++){let id=null;if(j===3&&i===0)id="office";if(j===2&&i===8)id="list";if(j===4&&i===1)id="settings";tiles.push({i,j,id,num:tiles.length+1,lon:i*TAU/n+([0,0,0,0,-.16,0,0][j]),lat:(bands[j]+bands[j+1])/2,dLon:TAU/n,hi:bands[j],lo:bands[j+1]})}});
+// Ten independent tile positions on today's sphere. The office map has its own world coordinates.
+const chatSlotPositions = [[2,1],[3,1],[3,9],[4,8],[2,7],[3,3],[3,7],[2,3],[4,3],[4,6]];
+function syncSphereChats() {
+  const active = new Map(activeConversations().map(c => [c.slot, chatPageId(c.id)]));
+  chatSlotPositions.forEach(([band, column], slot) => {
+    tiles.find(tile => tile.j === band && tile.i === column).id = active.get(slot) ?? null;
+  });
+}
+syncSphereChats();
+let camera={yaw:-.10,tilt:.11,zoom:1,goal:null},hits=[],view={},gesture=null,sceneDirty=true;
+const blend=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t)),rgb=c=>'rgb('+c.join(',')+')';
+function geometry(w,h,R,cx,cy,cam,sel){
+ const sy=Math.sin(cam.yaw),co=Math.cos(cam.yaw),sp=Math.sin(cam.tilt),cp=Math.cos(cam.tilt),roll=-.12,sr=Math.sin(roll),cr=Math.cos(roll);
+ function project(l,p,k=1){let x=Math.cos(p)*Math.sin(l),y=-Math.sin(p),z=Math.cos(p)*Math.cos(l);const X=x*co+z*sy,Z=z*co-x*sy,Y=y*cp-Z*sp,D=Z*cp+y*sp,fac=3.8/(3.8-D*k);return [cx+(X*cr-Y*sr)*k*R*fac,cy+(X*sr+Y*cr)*k*R*fac,D]}
+ const active={office:[110,213,178],list:[159,141,221],chat:[222,170,119],settings:[113,162,213]},out=[];
+ for(const t of tiles){const mid=project(t.lon,t.lat);if(mid[2]<.04)continue;
+ const gap=.035,dl=t.dLon*(1-gap*1.7),lt=t.hi-(t.hi-t.lo)*gap,lb=t.lo+(t.hi-t.lo)*gap;
+ function uv(u,v,rad=1){return project(t.lon+(u-.5)*dl,lt+(lb-lt)*v,rad)}
+ function shape(points,fill,stroke,sw=1,close=true){return {pts:points,fill,stroke,sw,close}}
+ function patch(x,y,ww,hh,fill){return shape([[x,y],[x+ww,y],[x+ww,y+hh],[x,y+hh]].map(([a,b])=>uv(a,b,1.0035)),fill)}
+ const rim=[],steps=5,edge=(a,b)=>{for(let i=0;i<steps;i++){let f=i/steps;rim.push(uv(a[0]*(1-f)+b[0]*f,a[1]*(1-f)+b[1]*f))}};const bevel=.025;const C=[[bevel,0],[1-bevel,0],[1,bevel],[1,1-bevel],[1-bevel,1],[bevel,1],[0,1-bevel],[0,bevel]];C.forEach((a,i)=>edge(a,C[(i+1)%C.length]));
+ const pts=rim.map(p=>[p[0],p[1]]);const d=mid[2],light=bound(.44+d*.26-(mid[0]-cx)/R*.17-(mid[1]-cy)/R*.19,0,1),on=!!t.id,ac=t.id&&(active[t.id] || byId[t.id].t.slice(1).match(/../g).map(pair=>parseInt(pair,16))),sh=[];
+ const graphite=blend([7,11,19],[39,52,64],light*.82+(t.num%4)*.025);
+ sh.push(shape(pts,on?rgb(blend([25,32,40],ac,.78+.14*d)):rgb(graphite),on?(sel===t.id?'#d0ffed':rgb(blend(ac,[255,255,255],.26))):rgb(blend([26,37,47],[107,131,139],light*.56)),on?1.5:1));
+ if(!on && d>.2){sh.push(patch(.09,.105,.10,.018,rgb(blend(graphite,[135,154,165],.45))));if(t.num%3===0){sh.push(patch(.72,.84,.12,.018,rgb(blend(graphite,[130,147,155],.35))))}}
+ const face=on ? [[.04,.055],[.96,.055],[.96,.945],[.04,.945]].map(([u,v])=>uv(u,v)) : null;
+ out.push({t,mid,rim:pts,sh,z:d,face});
+ }return out.sort((a,b)=>a.z-b.z)
+}
+const sphere=$("sphere"),ctx=sphere.getContext("2d"),stars=$("stars"),bg=stars.getContext("2d");
+function setupCanvas(c,w,h){const pix=Math.min(devicePixelRatio||1,2);c.width=Math.max(1,Math.round(w*pix));c.height=Math.max(1,Math.round(h*pix));const q=c.getContext("2d");q.setTransform(pix,0,0,pix,0,0);return q}
+function seed(s){return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+function sky(){const box=$("world").getBoundingClientRect(),w=box.width,h=box.height;setupCanvas(stars,w,h);bg.clearRect(0,0,w,h);const rnd=seed(495023),mult=({低:.5,标准:1,高:1.65})[settings.stars]||1;
+ for(let i=0;i<Math.floor(w*h/1280*mult);i++){const x=rnd()*w,y=rnd()*h,b=rnd(),r=(.28+b*b*.9);bg.fillStyle='rgba('+(i%7?'181,213,227':'132,241,214')+','+(.15+b*.64)+')';bg.beginPath();bg.arc(x,y,r,0,TAU);bg.fill();if(b>.982){bg.fillRect(x-3,y-.4,6,.8);bg.fillRect(x-.35,y-3,.7,6)}}
+}
+function sceneSize() {
+  const b = sphere.getBoundingClientRect(), portrait = b.width < 740 && b.height > b.width;
+  setupCanvas(sphere, b.width, b.height);
+  const top = portrait ? Math.min(138,b.height*.22) : Math.min(92,b.height*.12);
+  const bottom = Math.min(65,b.height*.12), room = Math.max(40,b.height-top-bottom);
+  view = {w:b.width,h:b.height,cx:b.width*.5,cy:top+room*.51,
+    r:Math.max(32,Math.min(b.width*(portrait?.309:.244),room*.414))};
+  sceneDirty = true;
+}
+function strokeEllipse(cx,cy,rx,ry,rot,stroke,w=1,dash=[],start=0,end=TAU){ctx.save();ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.setLineDash(dash);ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,rot,start,end);ctx.stroke();ctx.restore()}
+function paint(){const {w,h,cx,cy}=view;if(!w)return;const R=view.r*camera.zoom;ctx.clearRect(0,0,w,h);
+ const halo=ctx.createRadialGradient(cx,cy,R*.65,cx,cy,R*1.55);halo.addColorStop(0,'rgba(107,188,194,.135)');halo.addColorStop(.73,'rgba(93,150,166,.055)');halo.addColorStop(1,'rgba(90,170,180,0)');ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);
+ strokeEllipse(cx,cy,R*1.49,R*.398,-.31,'#52697780');strokeEllipse(cx,cy,R*1.56,R*.44,-.31,'#56768848',.65,[2,7]);strokeEllipse(cx,cy,R*1.14,R*1.15,-.05,'#6a808435',.7,[1,8]);
+ const disk=ctx.createRadialGradient(cx-R*.32,cy-R*.45,R*.13,cx,cy,R*1.05);disk.addColorStop(0,'#364954');disk.addColorStop(.57,'#1b2c38');disk.addColorStop(.94,'#172731');disk.addColorStop(1,'#4e6b76');ctx.beginPath();ctx.arc(cx,cy,R*1.034,0,TAU);ctx.fillStyle=disk;ctx.fill();
+ const flat=geometry(w,h,R,cx,cy,camera,selectedPageId);hits=[];for(const f of flat){for(const s of f.sh){ctx.beginPath();s.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));if(s.close)ctx.closePath();if(s.fill){ctx.fillStyle=s.fill;ctx.fill()}if(s.stroke){ctx.strokeStyle=s.stroke;ctx.lineWidth=s.sw;ctx.stroke()}}if(f.t.id&&f.z>.26)hits.push({id:f.t.id,pts:f.rim,mid:f.mid})}
+ strokeEllipse(cx,cy,R*1.49,R*.398,-.31,'#78aaa9a3',.95,[],.1,2.9);const A=2.7;const ox=R*1.49*Math.cos(A),oy=R*.398*Math.sin(A),sx=cx+ox*Math.cos(-.31)-oy*Math.sin(-.31),sy=cy+ox*Math.sin(-.31)+oy*Math.cos(-.31);ctx.fillStyle='#9dcecc';ctx.beginPath();ctx.arc(sx,sy,2,0,TAU);ctx.fill();
+ positionThumbnails(flat);
+}
+function hit(x,y){for(let i=hits.length-1;i>=0;i--){let inside=false;const a=hits[i].pts;for(let k=0,j=a.length-1;k<a.length;j=k++){if((a[k][1]>y)!==(a[j][1]>y)&&x<(a[j][0]-a[k][0])*(y-a[k][1])/(a[j][1]-a[k][1])+a[k][0])inside=!inside}if(inside)return hits[i].id}return null}
+function aim(id, immediate = false) {
+  const tile = tiles.find(tile => tile.id === id);
+  const turn = -tile.lon - .07 - camera.yaw;
+  const yaw = camera.yaw + Math.atan2(Math.sin(turn), Math.cos(turn));
+  const tilt = -tile.lat + .07;
+  if (immediate) {
+    camera.yaw = yaw;
+    camera.tilt = tilt;
+    camera.goal = null;
+  } else {
+    camera.goal = {yaw, tilt};
+  }
+  sceneDirty = true;
+}
+function zoom(n){camera.zoom=bound(Math.round(n*100)/100,.72,1.35);$("zoomLabel").textContent=Math.round(camera.zoom*100)+"%";sceneDirty=true}
+// A full turn takes 36 seconds of visible animation time.
+const AUTO_RADIANS_PER_MS = TAU / 36000;
+let lastFrame = 0;
+
+function spin(now) {
+  requestAnimationFrame(spin);
+  if (document.hidden) {
+    lastFrame = 0;
+    return;
+  }
+  if (now - lastFrame < 32) return;
+  const elapsed = lastFrame ? Math.min(60, now - lastFrame) : 0;
+  lastFrame = now;
+
+  if (selectedPageId === null && workspaceIsIdle(now)) {
+    if (camera.goal) {
+      const yawDelta = camera.goal.yaw - camera.yaw;
+      const tiltDelta = camera.goal.tilt - camera.tilt;
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const step = reduced ? 1 : 1 - Math.exp(-elapsed / 115);
+      camera.yaw += yawDelta * step;
+      camera.tilt += tiltDelta * step;
+      if (Math.abs(yawDelta) + Math.abs(tiltDelta) < .002 || reduced) camera.goal = null;
+      sceneDirty = true;
+    } else if (settings.auto) {
+      camera.yaw += elapsed * AUTO_RADIANS_PER_MS;
+      sceneDirty = true;
+    }
+  }
+  if (sceneDirty) {
+    paint();
+    sceneDirty = false;
+  }
+  refreshThumbnails(now);
+}
+
+
+// Each page owns one interactive content tree. Its parking place supplies a viewport
+// while the page is on the sphere and has no floating window.
+const pageViews = new Map();
+function getPageView(id) {
+  if (pageViews.has(id)) return pageViews.get(id);
+  const parking = document.createElement("div");
+  parking.className = "windowView";
+  parking.dataset.id = id;
+  parking.dataset.kind = byId[id].kind;
+  parking.dataset.layout = "regular";
+  const [w,h] = byId[id].size;
+  parking.style.cssText = "width:"+(w-2)+"px;height:"+(h-59)+"px";
+  parking.style.setProperty("--t", byId[id].t);
+  const content = document.createElement("div");
+  content.className = "content";
+  parking.append(content);
+  $("parkedViews").append(parking);
+  const view = {content, parking};
+  pageViews.set(id, view);
+  const changed = () => invalidateThumbnail(id);
+  content.addEventListener("input", changed);
+  content.addEventListener("change", changed);
+  content.addEventListener("scroll", changed, {capture:true, passive:true});
+  view.observer = new ResizeObserver(changed);
+  view.observer.observe(content);
+  renderWindow(id);
+  return view;
+}
+const scrollSelector = ".sessions,.sessionPeek,.actors,.traceEvents,.evidence,.chatLog";
+function contentScrollNodes(content) {
+  return [content, ...content.querySelectorAll(scrollSelector)];
+}
+function movePageContent(content, attach) {
+  const positions = contentScrollNodes(content).map(node => [node, node.scrollLeft, node.scrollTop]);
+  attach();
+  for (const [node, x, y] of positions) {
+    if (x || y) node.scrollTo(x, y);
+  }
+}
+
+const windowsState=Object.create(null);let focusId=null;const GAP=8, margin=6;
+function dims(){return {w:$("world").clientWidth,h:$("world").clientHeight}}
+function overlap(a,b){return a.x<b.x+b.w+GAP-.1&&a.x+a.w+GAP>b.x+.1&&a.y<b.y+b.h+GAP-.1&&a.y+a.h+GAP>b.y+.1}
+function minimum(W,H){return [Math.min(215,W-2*margin),Math.min(158,H-2*margin)]}
+function findSpace(id,at,want){const W=dims().w,H=dims().h,obs=Object.entries(windowsState).filter(([k])=>k!==id).map(([,v])=>v);if(W<35||H<35)return null;const [mw,mh]=minimum(W,H);const w=bound(want[0],mw,W-2*margin),h=bound(want[1],mh,H-2*margin);
+ for(const [tw,th] of [[w,h],[Math.max(mw,Math.round(w*.85)),Math.max(mh,Math.round(h*.82))],[mw,h],[w,mh],[mw,mh]]){
+  const X=[at.x,margin,W-tw-margin],Y=[at.y,margin,H-th-margin];for(const b of obs){X.push(b.x-tw-GAP,b.x+b.w+GAP,b.x);Y.push(b.y-th-GAP,b.y+b.h+GAP,b.y)}
+  let win=null,dist=Infinity;for(let x of X)for(let y of Y){x=bound(Math.round(x),margin,W-tw-margin);y=bound(Math.round(y),margin,H-th-margin);let a={x,y,w:tw,h:th};if(obs.some(b=>overlap(a,b)))continue;let score=(x-at.x)**2+(y-at.y)**2;if(score<dist){win=a;dist=score}}if(win)return win
+ }return null
+}
+const SNAP_ENTER = 12;
+const SNAP_RELEASE = 20;
+
+function neighbours(id) {
+  return Object.entries(windowsState).filter(([key]) => key !== id).map(([, rect]) => rect);
+}
+
+function spansOverlap(start, end, otherStart, otherEnd) {
+  return start < otherEnd && end > otherStart;
+}
+
+// The collision sweep runs before magnetic alignment. A fast drag cannot skip a window.
+function constrainMove(rect, wantedX, wantedY, area, others) {
+  let x = bound(Math.round(wantedX), margin, area.w - rect.w - margin);
+  let y = bound(Math.round(wantedY), margin, area.h - rect.h - margin);
+  for (const other of others) {
+    if (!spansOverlap(rect.y, rect.y + rect.h, other.y - GAP, other.y + other.h + GAP)) continue;
+    if (x > rect.x && rect.x + rect.w + GAP <= other.x) x = Math.min(x, other.x - rect.w - GAP);
+    if (x < rect.x && rect.x >= other.x + other.w + GAP) x = Math.max(x, other.x + other.w + GAP);
+  }
+  for (const other of others) {
+    if (!spansOverlap(x, x + rect.w, other.x - GAP, other.x + other.w + GAP)) continue;
+    if (y > rect.y && rect.y + rect.h + GAP <= other.y) y = Math.min(y, other.y - rect.h - GAP);
+    if (y < rect.y && rect.y >= other.y + other.h + GAP) y = Math.max(y, other.y + other.h + GAP);
+  }
+  return {...rect, x, y};
+}
+
+const snapAxes = {
+  x: {pos: "x", size: "w", cross: "y", crossSize: "h", start: "left", end: "right"},
+  y: {pos: "y", size: "h", cross: "x", crossSize: "w", start: "top", end: "bottom"}
+};
+const resizeDirections = {
+  n:  {y: "top", label: "上边"},
+  e:  {x: "right", label: "右边"},
+  s:  {y: "bottom", label: "下边"},
+  w:  {x: "left", label: "左边"},
+  nw: {x: "left", y: "top", label: "左上角"},
+  ne: {x: "right", y: "top", label: "右上角"},
+  sw: {x: "left", y: "bottom", label: "左下角"},
+  se: {x: "right", y: "bottom", label: "右下角"}
+};
+
+function setExtent(rect, axis, edge, size) {
+  if (edge === axis.start) rect[axis.pos] += rect[axis.size] - size;
+  rect[axis.size] = size;
+}
+
+function constrainResize(rect, width, height, area, others, edges) {
+  const result = {...rect};
+  const [minWidth, minHeight] = minimum(area.w, area.h);
+  function fitAxis(axis, edge, wanted, minSize) {
+    if (!edge) return;
+    const {pos, size, cross, crossSize} = axis;
+    const near = result[pos], far = near + result[size];
+    const fromStart = edge === axis.start;
+    let maxSize = fromStart ? far - margin : area[size] - margin - near;
+    for (const other of others) {
+      if (!spansOverlap(result[cross], result[cross] + result[crossSize],
+                        other[cross] - GAP, other[cross] + other[crossSize] + GAP)) continue;
+      const before = other[pos] + other[size] + GAP, after = other[pos] - GAP;
+      if (fromStart && before <= near) maxSize = Math.min(maxSize, far - before);
+      if (!fromStart && after >= far) maxSize = Math.min(maxSize, after - near);
+    }
+    setExtent(result, axis, edge, bound(Math.round(wanted), minSize, maxSize));
+  }
+  // Shorten first so a corner can clear a neighbour before expanding on the other axis.
+  if (height < rect.h) fitAxis(snapAxes.y, edges.y, height, minHeight);
+  fitAxis(snapAxes.x, edges.x, width, minWidth);
+  if (height >= rect.h) fitAxis(snapAxes.y, edges.y, height, minHeight);
+  return result;
+}
+
+function nearestSnap(rect, axis, area, others, edges, previous) {
+  const {pos, size, cross, crossSize, start, end} = axis;
+  const near = rect[pos], far = near + rect[size];
+  const from = rect[cross], to = from + rect[crossSize];
+  let best = null;
+
+  function consider(edge, target) {
+    if (edges && edges[pos] !== edge) return;
+    const delta = target - (edge === start ? near : far);
+    const kept = previous?.edge === edge && previous.target === target;
+    if (Math.abs(delta) > (kept ? SNAP_RELEASE : SNAP_ENTER)) return;
+    if (!best || (kept && !best.kept) ||
+        (kept === best.kept && Math.abs(delta) < Math.abs(best.delta))) {
+      best = {edge, target, delta, kept};
+    }
+  }
+
+  consider(start, margin);
+  consider(end, area[size] - margin);
+  for (const other of others) {
+    const otherFrom = other[cross], otherTo = otherFrom + other[crossSize];
+    if (spansOverlap(from, to, otherFrom, otherTo)) {
+      // Opposing edges dock with the same gutter used by collision detection.
+      consider(start, other[pos] + other[size] + GAP);
+      consider(end, other[pos] - GAP);
+    } else if (Math.min(Math.abs(from - otherTo - GAP), Math.abs(otherFrom - to - GAP)) <= SNAP_ENTER) {
+      // Beside or above another window, its near or far edge can also line up flush.
+      consider(start, other[pos]);
+      consider(end, other[pos] + other[size]);
+    }
+  }
+  return best;
+}
+
+function snapRect(free, area, others, edges, held) {
+  const x = nearestSnap(free, snapAxes.x, area, others, edges, held.x);
+  const y = nearestSnap(free, snapAxes.y, area, others, edges, held.y);
+  const choices = [[x, y]];
+  if (x && y) {
+    // If a third window blocks a corner fit, retain the held or nearest single edge.
+    const preferY = y.kept !== x.kept ? y.kept : Math.abs(y.delta) < Math.abs(x.delta);
+    choices.push(...(preferY ? [[null, y], [x, null]] : [[x, null], [null, y]]));
+  }
+  const [minWidth, minHeight] = minimum(area.w, area.h);
+  for (const [horizontal, vertical] of choices) {
+    const next = {...free};
+    for (const [axis, contact] of [[snapAxes.x, horizontal], [snapAxes.y, vertical]]) {
+      if (!contact) continue;
+      if (edges) {
+        const delta = contact.edge === axis.start ? -contact.delta : contact.delta;
+        setExtent(next, axis, contact.edge, next[axis.size] + delta);
+      } else {
+        next[axis.pos] += contact.delta;
+      }
+    }
+    if (next.w < minWidth || next.h < minHeight || next.x < margin || next.y < margin ||
+        next.x + next.w > area.w - margin || next.y + next.h > area.h - margin) continue;
+    if (others.some(other => overlap(next, other))) continue;
+    held.x = horizontal;
+    held.y = vertical;
+    return next;
+  }
+  held.x = held.y = null;
+  return free;
+}
+
+function updateRect(id, first, second, edges, held) {
+  const rect = windowsState[id], area = dims(), others = neighbours(id);
+  const candidate = edges ? constrainResize(rect, first, second, area, others, edges)
+                          : constrainMove(rect, first, second, area, others);
+  const free = others.some(other => overlap(candidate, other)) ? rect : candidate;
+  Object.assign(rect, held ? snapRect(free, area, others, edges, held) : free);
+  applyRect(id);
+}
+
+function moveRect(id, x, y, held) {
+  updateRect(id, x, y, null, held);
+}
+
+function resizeRect(id, width, height, held, edges = resizeDirections.se) {
+  updateRect(id, width, height, edges, held);
+}
+
+function adjustBy(id, start, dx, dy, edges, held) {
+  const rect = windowsState[id];
+  if (!edges) {
+    const x = start.x + dx, y = start.y + dy;
+    moveRect(id, x, y, held);
+    return Math.abs(x - rect.x) + Math.abs(y - rect.y) > 2;
+  }
+  const horizontal = edges.x ? dx : 0, vertical = edges.y ? dy : 0;
+  const width = start.w + (edges.x === "left" ? -horizontal : horizontal);
+  const height = start.h + (edges.y === "top" ? -vertical : vertical);
+  resizeRect(id, width, height, held, edges);
+  return Math.abs(width - rect.w) + Math.abs(height - rect.h) > 2;
+}
+
+function layoutOf(w,h){return w/h>=2.35?"wide":w/h<=.72?"tall":"regular"}
+const layoutLabels={wide:"横长",tall:"竖长",regular:"常规"};
+function applyRect(id){let el=$("w-"+id),r=windowsState[id];if(!el||!r)return;Object.assign(el.style,{left:r.x+"px",top:r.y+"px",width:r.w+"px",height:r.h+"px"});const mode=layoutOf(r.w,r.h);if(el.dataset.layout!==mode){el.dataset.layout=mode;const tag=el.querySelector(".layoutTag");if(tag)tag.textContent=layoutLabels[mode]}}
+function persist() {
+  if (reviewSpec) return;
+  const {yaw, tilt} = camera.goal ?? camera;
+  try {
+    localStorage.setItem(storeKey, JSON.stringify({
+      settings, windows: windowsState, activeWindowId: focusId,
+      selected: previewId, selectedPageId, zoom: camera.zoom, cameraPose: {yaw, tilt}
+    }));
+  } catch {
+    // Browsers with local storage disabled can still use the current workspace.
+  }
+}
+let toastTimer;function say(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),2200)}
+function focusWindow(id, keyboard = false) {
+  focusId = id;
+  for (const el of $("layer").querySelectorAll(".win")) {
+    el.classList.toggle("active", el.dataset.id === id);
+  }
+  if (keyboard && id) $("w-"+id)?.querySelector(".wh")?.focus({preventScroll:true});
+}
+function closeWindow(id, quiet = false) {
+  const el = $("w-"+id);
+  if (!el) return;
+  const {parking, content} = getPageView(id);
+  parking.dataset.layout = el.dataset.layout;
+  parking.style.width = content.offsetWidth + "px";
+  parking.style.height = content.offsetHeight + "px";
+  movePageContent(content, () => parking.append(content));
+  el.remove();
+  delete windowsState[id];
+  invalidateThumbnail(id);
+  if (focusId === id) focusWindow(Object.keys(windowsState).at(-1) || null);
+  if (!quiet) { updateInspector(); persist(); say("已收回窗口"); }
+}
+function ghost(r,id){let e=$("ghost");if(!r){e.hidden=true;return}e.hidden=false;Object.assign(e.style,{left:r.x+"px",top:r.y+"px",width:r.w+"px",height:r.h+"px",borderColor:byId[id].t});e.textContent="松开以悬挂窗口"}
+function relative(cx,cy){const r=$("world").getBoundingClientRect();return{x:cx-r.left,y:cy-r.top}}
+function placement(id, cx, cy, held = {}) {
+  const {x, y} = relative(cx, cy), size = byId[id].size;
+  const free = findSpace(id, {x: x - size[0] / 2, y: y - 20}, size);
+  return free && snapRect(free, dims(), neighbours(id), null, held);
+}
+function openWindow(id,opts={}){
+ if (windowsState[id]) {
+   focusWindow(id, !!opts.keyboard);
+   updateInspector();
+   if (!opts.quiet) persist();
+   return true;
+ }
+ const n=Object.keys(windowsState).length,{w,h}=dims(),sz=opts.size||byId[id].size;
+ const preferred=[{x:w*.055,y:h*.105},{x:w*.50,y:h*.14},{x:w*.07,y:h*.55},{x:w*.52,y:h*.55}][n%4];
+ const r=opts.rect||findSpace(id,opts.at||preferred,sz);if(!r){if(!opts.quiet)say("没有足够的空位，请先缩小或收回一个窗口");return false}
+ windowsState[id]={...r};const p=byId[id],el=document.createElement("section");el.className="win windowView";el.id="w-"+id;el.dataset.id=id;el.dataset.kind=p.kind;el.style.setProperty("--t",p.t);el.setAttribute("aria-label",p.name+"悬挂窗口");el.innerHTML='<div class="wh" tabindex="0" role="group" aria-label="移动或缩放'+esc(p.name)+'窗口"><span class="grip">⠿</span><span class="wTitle">'+icon(p.kind,16)+esc(p.name)+'</span><button class="iconBtn" data-act="close" title="收回窗口" aria-label="收回'+esc(p.name)+'">'+icon("close",15)+'</button></div><div class="content"></div><div class="winfoot"><span>MOD / '+p.n+'</span><span class="layoutTag">常规</span></div>';$("layer").appendChild(el);applyRect(id);
+ const {content} = getPageView(id);
+ movePageContent(content, () => el.querySelector(".content").replaceWith(content));
+ invalidateThumbnail(id);
+ function activate() {
+   if (focusId === id) return;
+   focusWindow(id);
+   persist();
+ }
+ el.addEventListener("pointerdown", activate);
+ el.addEventListener("focusin", activate);
+ el.querySelector('[data-act="close"]').onclick = () => closeWindow(id);
+ const titleBar = el.querySelector(".wh");
+
+ function attach(handle, edges) {
+   handle.addEventListener("pointerdown", event => {
+     if (event.button !== 0 || !event.isPrimary || (!edges && event.target.closest("button"))) return;
+     event.preventDefault();
+     const start = {...windowsState[id]}, pointerId = event.pointerId;
+     const held = {}, area = dims(), others = neighbours(id);
+     for (const [name, axis] of Object.entries(snapAxes)) {
+       const contact = nearestSnap(start, axis, area, others, edges);
+       if (contact?.delta === 0) held[name] = contact;
+     }
+     handle.setPointerCapture(pointerId);
+
+     function drag(pointer) {
+       if (pointer.pointerId !== pointerId || !windowsState[id]) return;
+       // Use the grab point so many one-pixel moves can pull a window out of a snap.
+       const dx = pointer.clientX - event.clientX, dy = pointer.clientY - event.clientY;
+       const blocked = adjustBy(id, start, dx, dy, edges, held);
+       const contacts = [held.x?.edge, held.y?.edge].filter(Boolean).join(" ");
+       if (contacts) el.dataset.snap = contacts;
+       else delete el.dataset.snap;
+       el.classList.toggle("bump", blocked && !contacts);
+     }
+
+     function stop(pointer) {
+       if (pointer.pointerId !== pointerId) return;
+       handle.removeEventListener("pointermove", drag);
+       handle.removeEventListener("pointerup", stop);
+       handle.removeEventListener("pointercancel", stop);
+       handle.removeEventListener("lostpointercapture", stop);
+       delete el.dataset.snap;
+       el.classList.remove("bump");
+       persist();
+     }
+     handle.addEventListener("pointermove", drag);
+     handle.addEventListener("pointerup", stop);
+     handle.addEventListener("pointercancel", stop);
+     handle.addEventListener("lostpointercapture", stop);
+   });
+   handle.addEventListener("keydown", event => {
+     if (event.target !== handle) return;
+     const steps = {ArrowLeft:[-10,0], ArrowRight:[10,0], ArrowUp:[0,-10], ArrowDown:[0,10]};
+     const step = steps[event.key];
+     if (!step) return;
+     event.preventDefault();
+     event.stopPropagation();
+     const activeEdges = edges || (event.shiftKey ? resizeDirections.se : null);
+     adjustBy(id, windowsState[id], ...step, activeEdges);
+     persist();
+   });
+ }
+ attach(titleBar, null);
+ for (const [direction, edges] of Object.entries(resizeDirections)) {
+   const grip = document.createElement("button");
+   grip.type = "button";
+   grip.className = "resize";
+   grip.dataset.resize = direction;
+   grip.title = "拖动" + edges.label + "调整大小";
+   grip.setAttribute("aria-label", p.name + "，从" + edges.label + "调整大小");
+   el.append(grip);
+   attach(grip, edges);
+ }
+ focusWindow(id,!!opts.keyboard);if(!opts.quiet){updateInspector();persist();say("已悬挂窗口")}return true
+}
+function renderWindow(id){
+ const view = pageViews.get(id);
+ if (!view) return; // A page first seen later will render from current app state.
+ const c = view.content;
+ if (id === "list") renderConversationList(c);
+ else if (id === "office") renderOffice(c);
+ else if (byId[id]?.kind === "chat") renderChat(c, conversations.get(byId[id].owner));
+ else {c.innerHTML='<div class="prefHead"><div class="descriptor">LOCAL PREFERENCES</div><h3>显示与演示</h3></div><div class="prefControls"><label class="setting">球体自动旋转<input id="setAuto" type="checkbox" '+(settings.auto?'checked':'')+'></label><label class="setting">星空密度<select id="starLevel">'+["低","标准","高"].map(x=>'<option '+(x===settings.stars?"selected":"")+'>'+x+'</option>').join("")+'</select></label><label class="setting">显示 P3 委派示例<input id="setSub" type="checkbox" '+(settings.sub?"checked":"")+'></label></div><div class="prefActions"><p class="smallnote">设置与布局仅保存在当前浏览器。对话为本次打开的示例数据。</p><button class="smallbtn" id="tidy">收回所有窗口</button></div>';
+ c.querySelector("#setAuto").onchange=e=>setAutoRotation(e.target.checked);c.querySelector("#starLevel").onchange=e=>{settings.stars=e.target.value;sky();persist()};c.querySelector("#setSub").onchange=e=>{settings.sub=e.target.checked;if (!settings.sub && officeView.mode === "trace") { const owner = conversations.get(officeView.conversationId); if (owner?.runs.find(r => r.id === officeView.runId)?.parentRunId) showMap(owner.id); } renderWindow("office");saveConversations();persist()};c.querySelector("#tidy").onclick=()=>{Object.keys(windowsState).forEach(k=>closeWindow(k,true));updateInspector();persist();say("已收回所有窗口，可从球面重新悬挂")}
+ }
+ invalidateThumbnail(id);
+}
+
+// The canvas and the read-only page surfaces use the same projected corners.
+// Only the transform changes as the sphere turns. Content is refreshed separately.
+const tileWidth = 320, tileHeight = 200;
+const thumbnails = new Map();
+function addThumbnail(page) {
+  const face = document.createElement("div");
+  face.className = "faceTile";
+  face.dataset.id = page.id;
+  face.style.setProperty("--t", page.t);
+  face.hidden = true;
+  $("faceThumbnails").append(face);
+  thumbnails.set(page.id, {face, revision: 1, lastRefresh: -Infinity});
+}
+
+for (const page of Object.values(byId)) addThumbnail(page);
+
+function invalidateThumbnail(id) {
+  const item = thumbnails.get(id);
+  if (item) item.revision++;
+}
+
+// Map the four corners of a rectangle to the projected quadrilateral. The
+// perspective terms in the last row keep the far edge in place as the page turns.
+function surfaceTransform([p, q, r, s]) {
+  const ux = q[0]-r[0], uy = q[1]-r[1], vx = s[0]-r[0], vy = s[1]-r[1];
+  const dx = p[0]-q[0]+r[0]-s[0], dy = p[1]-q[1]+r[1]-s[1];
+  const area = ux*vy-vx*uy;
+  if (Math.abs(area) < 1) return null;
+  const g = (dx*vy-vx*dy)/area, h = (ux*dy-dx*uy)/area;
+  const transform = [
+    (q[0]*(1+g)-p[0])/tileWidth, (q[1]*(1+g)-p[1])/tileWidth, 0, g/tileWidth,
+    (s[0]*(1+h)-p[0])/tileHeight,(s[1]*(1+h)-p[1])/tileHeight,0, h/tileHeight,
+    0,0,1,0, p[0],p[1],0,1
+  ];
+  return "matrix3d("+transform.join(",")+")";
+}
+
+function positionThumbnails(projected) {
+  const visible = new Set();
+  for (const {t, face: corners, z} of projected) {
+    if (!t.id || z <= .29) continue;
+    const transform = surfaceTransform(corners);
+    if (!transform) continue;
+    const {face} = thumbnails.get(t.id);
+    visible.add(t.id);
+    face.hidden = false;
+    face.style.transform = transform;
+    face.style.opacity = Math.min(1, (z-.29)/.19);
+    face.style.zIndex = Math.round(z*100);
+  }
+  for (const [id, {face}] of thumbnails) {
+    if (!visible.has(id)) face.hidden = true;
+  }
+}
+
+function showSelectedThumbnail(id) {
+  const panel = $("previewArt");
+  if (panel.dataset.id === (id || "")) return;
+  panel.replaceChildren();
+  panel.dataset.id = id || "";
+  delete panel.dataset.revision;
+}
+
+// cloneNode copies the structure. Explicitly transfer transient control values
+// and scroll positions as well, including edits that have not been submitted.
+function mirrorContent(source, host, width, height, revision) {
+  const viewport = document.createElement("div"), copy = source.cloneNode(true);
+  viewport.className = "windowView miniature";
+  viewport.dataset.id = source.parentElement.dataset.id;
+  viewport.dataset.kind = source.parentElement.dataset.kind;
+  viewport.dataset.layout = source.parentElement.dataset.layout;
+  viewport.style.width = source.offsetWidth+"px";
+  viewport.style.height = source.offsetHeight+"px";
+  viewport.style.transform = "translate(-50%, -50%) scale("+
+    Math.min(width/source.offsetWidth, height/source.offsetHeight)+")";
+  for (const element of copy.querySelectorAll("[id]")) element.removeAttribute("id");
+  const controls = source.querySelectorAll("input,select,textarea");
+  copy.querySelectorAll("input,select,textarea").forEach((element, i) => {
+    element.value = controls[i].value;
+    if ("checked" in element) element.checked = controls[i].checked;
+  });
+  viewport.append(copy);
+  host.replaceChildren(viewport);
+  const original = contentScrollNodes(source);
+  contentScrollNodes(copy).forEach((node, i) => {
+    if (original[i].scrollLeft || original[i].scrollTop) node.scrollTo(original[i].scrollLeft, original[i].scrollTop);
+  });
+  host.dataset.revision = String(revision);
+}
+
+function refreshThumbnails(now) {
+  const panel = $("previewArt");
+  for (const [id, item] of thumbnails) {
+    const selected = id === selectedPageId;
+    if (item.face.hidden && !selected) continue;
+    const faceStale = !item.face.hidden && Number(item.face.dataset.revision) !== item.revision;
+    const panelStale = selected && Number(panel.dataset.revision) !== item.revision;
+    if (!faceStale && !panelStale) continue;
+    const openingPreview = selected && !panel.hasChildNodes();
+    if (!openingPreview && now-item.lastRefresh < 80) continue;
+    const {content} = getPageView(id);
+    if (!content.offsetWidth || !content.offsetHeight) continue;
+    if (faceStale) mirrorContent(content, item.face, tileWidth, tileHeight, item.revision);
+    if (panelStale && panel.clientWidth && panel.clientHeight)
+      mirrorContent(content, panel, panel.clientWidth, panel.clientHeight, item.revision);
+    item.lastRefresh = now;
+  }
+}
+new ResizeObserver(() => { delete $("previewArt").dataset.revision; }).observe($("previewArt"));
+
+function updateCreateButtons() {
+  const full = activeConversations().length >= conversationLimit;
+  for (const button of [$("newConversation"), pageViews.get("list")?.content.querySelector("[data-new-chat]")]) {
+    if (!button) continue;
+    button.disabled = full;
+    button.title = full ? "已放置 10 个对话，可先将一个移出工作台" : "新建对话";
+  }
+}
+
+function makeActive(c) {
+  if (c.slot !== null) return true;
+  const used = new Set(activeConversations().map(item => item.slot));
+  if (used.size >= conversationLimit) { say("已放置 10 个对话，请先移出一个"); return false; }
+  let slot = 0;
+  while (used.has(slot)) slot++;
+  c.slot = slot;
+  if (c.plot === null) c.plot = nextPlot++;
+  registerChatPage(c);
+  addThumbnail(byId[chatPageId(c.id)]);
+  syncSphereChats();
+  sceneDirty = true;
+  return true;
+}
+
+function openConversation(c, selectTile = false) {
+  const wasInactive = c.slot === null;
+  if (!makeActive(c)) return;
+  listSelection = c.id;
+  const page = chatPageId(c.id);
+  renderWindow("list");
+  if (officeView.mode === "map" && wasInactive) showMap(c.id);
+  else if (officeView.mode === "map") renderWindow("office");
+  if (selectTile) selectPage(page);
+  updateCreateButtons();
+  saveConversations();
+  if (!openWindow(page, {keyboard:true})) {
+    selectPage(page);
+    say("对话已在星球上，收回其他浮窗可腾出空间");
+  }
+}
+
+function createConversation() {
+  if (activeConversations().length >= conversationLimit) { say("已达 10 个对话"); return; }
+  const c = makeConversation(newId("conv"), "新对话 " + (conversations.size+1));
+  conversations.set(c.id,c);
+  openConversation(c,true);
+  $("w-"+chatPageId(c.id))?.querySelector(".composer input")?.focus({preventScroll:true});
+}
+
+function removeFromWorkbench(c) {
+  const id = chatPageId(c.id);
+  closeWindow(id,true);
+  if (selectedPageId === id) clearSelection();
+  if (previewId === id) previewId = "office";
+  const view = pageViews.get(id);
+  view?.observer.disconnect();
+  view?.parking.remove();
+  pageViews.delete(id);
+  thumbnails.get(id)?.face.remove();
+  thumbnails.delete(id);
+  delete byId[id];
+  c.slot = null;
+  syncSphereChats();
+  sceneDirty = true;
+  if (officeView.conversationId === c.id) showMap(activeConversations()[0]?.id ?? null);
+  else if (officeView.mode === "map") renderWindow("office");
+  renderWindow("list");
+  updateCreateButtons();
+  updateInspector();
+  saveConversations();
+  persist();
+  say("已移出工作台，对话记录保留在列表中");
+}
+
+function renderConversationList(container) {
+  const records = [...conversations.values()];
+  const current = conversations.get(listSelection);
+  container.innerHTML = '<div class="listIntro"><h3>对话列表</h3><button type="button" class="smallbtn" data-new-chat>＋ 新建对话</button><p class="smallnote">'+
+    activeConversations().length+' / '+conversationLimit+' 个工区</p></div><div class="sessions"></div><aside class="sessionPeek"></aside>';
+  const sessions = container.querySelector(".sessions");
+  for (const c of records) {
+    const button = document.createElement("button");
+    button.className = "talkrow";
+    button.dataset.conversation = c.id;
+    button.title = c.name;
+    button.setAttribute("aria-current", String(c === current));
+    button.innerHTML = icon("chat",16)+'<span><b>'+esc(c.name)+'</b><small>'+
+      (c.slot === null ? "对话记录" : "已在星球上")+'</small></span>';
+    button.onclick = () => openConversation(c);
+    sessions.append(button);
+  }
+  const peek = container.querySelector(".sessionPeek");
+  if (current) {
+    peek.innerHTML = '<strong>'+esc(current.name)+'</strong><p>'+
+      esc(current.messages[0]?.[1] || "等待第一条消息")+'</p>';
+    if (current.slot !== null) {
+      const remove = document.createElement("button");
+      remove.className = "smallbtn"; remove.textContent = "移出工作台";
+      remove.onclick = () => removeFromWorkbench(current);
+      peek.append(remove);
+    }
+  }
+  container.querySelector("[data-new-chat]").onclick = createConversation;
+  updateCreateButtons();
+}
+
+function usageText(c) {
+  if (!c.taskId) return "待提交";
+  const u = c.usage, n = value => value.toLocaleString("en-US");
+  const remaining = Math.max(0,u.limit-u.confirmed-u.reserved);
+  return "上限 "+n(u.limit)+" · 已用 "+n(u.confirmed)+" · 预留 "+n(u.reserved)+
+    (u.unknown ? "（其中未知 "+n(u.unknown)+"）" : "")+" · 可用 "+n(remaining)+" token";
+}
+
+function refreshUsage(c) {
+  const pageId = chatPageId(c.id);
+  const node = pageViews.get(pageId)?.content.querySelector(".usage");
+  if (node) { node.textContent = usageText(c); invalidateThumbnail(pageId); }
+}
+
+function sendDemoMessage(c, text) {
+  const first = !c.taskId;
+  if (first) c.taskId = newId("task");
+  const run = makeRun(newId("run"),"主 Agent",[]);
+  c.runs.push(run);
+  c.currentRunId = run.id;
+  c.messages.push(["me",text],["agent","已记入本对话的本地演示。"]);
+  c.draft = "";
+  const scope = {conversationId:c.id, taskId:c.taskId, runId:run.id};
+  acceptRunUpdate(scope,{id:newId("event"), sequence:1, time:"本轮", title:"已接收演示消息",
+    evidence:"本地演示消息："+text, evidenceId:run.id+"-message"});
+  if (first) {
+    c.name = [...text].slice(0,18).join("");
+    const id = chatPageId(c.id);
+    byId[id].name = c.name;
+    const win = $("w-"+id);
+    if (win) {
+      win.querySelector(".wTitle").innerHTML = icon("chat",16)+esc(c.name);
+      win.setAttribute("aria-label",c.name+"悬挂窗口");
+      win.querySelector(".wh").setAttribute("aria-label","移动或缩放"+c.name+"窗口");
+      win.querySelector('[data-act="close"]').setAttribute("aria-label","收回"+c.name);
+    }
+    updateInspector();
+  }
+  renderWindow(chatPageId(c.id));
+  renderWindow("list");
+  if (officeView.mode === "map" || officeView.conversationId === c.id) renderWindow("office");
+  saveConversations();
+}
+
+function renderChat(container,c) {
+  container.dataset.conversation = c.id;
+  container.innerHTML = '<div class="chatHead"><h3>'+esc(c.name)+'</h3><div class="smallnote usage">'+
+    esc(usageText(c))+'</div><div class="chatActions"><button class="smallbtn" data-locate>定位工区</button><button class="textButton" data-remove>移出工作台</button></div></div>'+
+    '<div class="chatLog">'+c.messages.map(([role,text])=>'<div class="msg '+(role === "me" ? "me" : "agent")+'">'+esc(text)+'</div>').join("")+
+    '</div><form class="composer"><input aria-label="对话草稿" placeholder="写一条本地演示消息…" maxlength="500"><button class="smallbtn" aria-label="发送本地演示消息">'+icon("arrow",15)+'</button></form>';
+  const input = container.querySelector("input");
+  input.value = c.draft;
+  input.oninput = () => { c.draft = input.value; saveConversations(); };
+  container.querySelector("[data-remove]").onclick = () => removeFromWorkbench(c);
+  container.querySelector("[data-locate]").onclick = () => {
+    showMap(c.id);
+    selectPage("office");
+    openWindow("office",{keyboard:true});
+  };
+  container.querySelector("form").onsubmit = event => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    sendDemoMessage(c,text);
+    container.scrollTop = container.scrollHeight;
+    const log = container.querySelector(".chatLog");
+    log.scrollTop = log.scrollHeight;
+    container.querySelector("input").focus({preventScroll:true});
+  };
+}
+
+// Place new plots on successive rings of a square spiral. Existing coordinates stay fixed.
+function plotPosition(index) {
+  if (!index) return {x:0,y:0};
+  const ring = Math.ceil((Math.sqrt(index+1)-1)/2), side = 2*ring;
+  const offset = index - (2*ring-1)**2, step = offset%side;
+  const [x,y] = [[ring,1-ring+step],[ring-1-step,ring],[-ring,ring-1-step],[1-ring+step,-ring]][Math.floor(offset/side)];
+  return {x:x*237,y:y*164};
+}
+
+function showMap(id) {
+  const c = conversations.get(id);
+  officeView.mode = "map";
+  officeView.conversationId = c?.slot != null ? c.id : null;
+  officeView.runId = officeView.eventId = null;
+  if (c?.slot != null) {
+    const p = plotPosition(c.plot);
+    officeView.x = -p.x; officeView.y = -p.y;
+  }
+  renderWindow("office");
+  saveConversations();
+}
+
+function showTrace(c, runId) {
+  const run = visibleRuns(c).find(r => r.id === runId);
+  if (!run || c.slot === null) return;
+  Object.assign(officeView,{mode:"trace",conversationId:c.id,runId:run.id,eventId:run.events.at(-1)?.id ?? null});
+  renderWindow("office");
+  saveConversations();
+}
+
+function bindMapPan(viewport) {
+  const world = viewport.querySelector(".plotWorld");
+  function draw() {
+    world.style.transform = "translate("+officeView.x+"px,"+officeView.y+"px)";
+    viewport.style.backgroundPosition = officeView.x+"px "+officeView.y+"px";
+    invalidateThumbnail("office");
+  }
+  draw();
+  let drag = null;
+  viewport.onpointerdown = event => {
+    if (event.button !== 0 || !event.isPrimary || event.target.closest("button,select")) return;
+    event.preventDefault();
+    drag = {id:event.pointerId,x:event.clientX,y:event.clientY,ox:officeView.x,oy:officeView.y};
+    viewport.setPointerCapture(event.pointerId);
+    viewport.classList.add("dragging");
+    viewport.focus({preventScroll:true});
+  };
+  viewport.onpointermove = event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    officeView.x = drag.ox + event.clientX-drag.x;
+    officeView.y = drag.oy + event.clientY-drag.y;
+    draw();
+  };
+  function end(event) {
+    if (!drag || drag.id !== event.pointerId) return;
+    drag = null;
+    viewport.classList.remove("dragging");
+    saveConversations();
+  }
+  viewport.onpointerup = viewport.onpointercancel = viewport.onlostpointercapture = end;
+  viewport.onkeydown = event => {
+    if (event.target !== viewport) return;
+    const shift = {ArrowLeft:[48,0],ArrowRight:[-48,0],ArrowUp:[0,48],ArrowDown:[0,-48]}[event.key];
+    if (shift) {
+      event.preventDefault(); event.stopPropagation();
+      officeView.x += shift[0]; officeView.y += shift[1]; draw(); saveConversations();
+    }
+  };
+}
+
+function renderMap(container) {
+  const active = activeConversations();
+  const owner = conversations.get(officeView.conversationId);
+  container.innerHTML = '<div class="mapTools"><strong>工区地图</strong><label>定位 <select aria-label="定位对话工区"><option value="">选择工区</option></select></label></div>'+
+    '<div class="mapViewport" tabindex="0" aria-label="拖动或使用方向键平移工区地图"><div class="plotWorld"></div></div>'+
+    '<div class="mapFooter"><span>拖动空地平移 · 点电脑查看证据</span><span>'+active.length+' / '+conversationLimit+'</span></div>';
+  const select = container.querySelector("select"), world = container.querySelector(".plotWorld");
+  for (const c of active) {
+    select.add(new Option(c.name,c.id,false,c.id === owner?.id));
+    const plot = document.createElement("section");
+    plot.className = "plot";
+    plot.dataset.conversation = c.id;
+    plot.setAttribute("aria-label",c.name+"工区");
+    const point = plotPosition(c.plot);
+    plot.style.left = point.x+"px"; plot.style.top = point.y+"px";
+    plot.style.setProperty("--plot",byId[chatPageId(c.id)].t);
+    plot.innerHTML = '<header><strong>'+esc(c.name)+'</strong><button title="打开对应对话" aria-label="打开对应对话" class="openPlotChat">'+icon("chat",13)+'</button></header><div class="plotDesks"></div>';
+    plot.querySelector(".openPlotChat").onclick = () => openConversation(c);
+    const desks = plot.querySelector(".plotDesks");
+    const roles = visibleRuns(c).filter(r => r.id === c.currentRunId || r.parentRunId === c.currentRunId && r.parentRunId);
+    for (const run of roles) {
+      const desk = document.createElement("button");
+      desk.className = "plotDesk";
+      desk.dataset.actor = run.role;
+      desk.dataset.run = run.id;
+      desk.setAttribute("aria-label","查看"+c.name+" · "+run.role+"的时间线");
+      desk.innerHTML = officeArt(run.role === "调查员" ? "EXPLORER" : "MAIN AGENT")+
+        '<span>'+esc(run.role)+'</span>';
+      desk.onclick = () => showTrace(c,run.id);
+      desks.append(desk);
+    }
+    if (!roles.length) desks.innerHTML = '<span class="emptyPlot">等待第一条消息</span>';
+    world.append(plot);
+  }
+  select.onchange = () => { if (select.value) showMap(select.value); };
+  bindMapPan(container.querySelector(".mapViewport"));
+}
+
+function renderOffice(container) {
+  const c = conversations.get(officeView.conversationId);
+  const run = c && visibleRuns(c).find(r => r.id === officeView.runId);
+  container.dataset.office = officeView.mode === "trace" && run ? "trace" : "map";
+  if (container.dataset.office === "map") { renderMap(container); return; }
+  const selected = run.events.find(e => e.id === officeView.eventId);
+  container.innerHTML = '<div class="traceHead"><button class="smallbtn" data-back>‹ 工区地图</button><strong>'+esc(c.name)+
+    '</strong><select aria-label="查看该对话的运行"></select></div><div class="traceEvents"></div><pre class="evidence"></pre>';
+  const select = container.querySelector("select");
+  for (const r of visibleRuns(c)) select.add(new Option(r.role+" · "+r.id,r.id,false,r.id === run.id));
+  select.onchange = () => showTrace(c,select.value);
+  container.querySelector("[data-back]").onclick = () => showMap(c.id);
+  const events = container.querySelector(".traceEvents");
+  for (const e of run.events) {
+    const button = document.createElement("button");
+    button.className = "trow";
+    button.dataset.eventId = e.id;
+    button.setAttribute("aria-current",String(e.id === selected?.id));
+    button.innerHTML = '<span>'+esc(e.time)+'</span><b>'+esc(e.title)+'</b>';
+    button.onclick = () => {
+      if (officeView.conversationId !== c.id || officeView.runId !== run.id) return;
+      officeView.eventId = e.id; renderWindow("office"); saveConversations();
+    };
+    events.append(button);
+  }
+  const evidence = container.querySelector(".evidence");
+  evidence.dataset.run = run.id;
+  evidence.dataset.evidenceId = selected?.evidenceId ?? "";
+  evidence.textContent = selected?.evidence || "尚无可展示的证据";
+}
+
+function updateInspector() {
+  const id = selectedPageId, panel = $("inspector");
+  const page = byId[id];
+  panel.hidden = !page;
+  if (page) {
+    panel.dataset.id = id;
+    panel.style.setProperty("--t", page.t);
+    $("pgname").textContent = page.name;
+    $("pgdesc").textContent = page.desc;
+    $("pin").innerHTML = windowsState[id] ? icon("check", 16) + "定位窗口" : icon("pin", 16) + "悬挂窗口";
+  } else {
+    delete panel.dataset.id;
+    $("pgname").textContent = $("pgdesc").textContent = $("pin").textContent = "";
+  }
+  showSelectedThumbnail(id);
+  const hint = page ? "点球面空白处或按 Esc 取消选中。" : "选择页面预览，拖出页面以悬挂窗口。";
+  if ($("orbitHint").textContent !== hint) $("orbitHint").textContent = hint;
+}
+
+const workspaceIsIdle = watchWorkspaceInput();
+
+function watchWorkspaceInput() {
+  const pointers = new Map();
+  const keys = new Set();
+  const wheelQuietMs = 150;
+  let scrollUntil = 0;
+
+  window.addEventListener("pointerdown", event => pointers.set(event.pointerId, event.target), true);
+  window.addEventListener("gotpointercapture", event => {
+    if (pointers.has(event.pointerId)) pointers.set(event.pointerId, event.target);
+  }, true);
+  const release = event => pointers.delete(event.pointerId);
+  window.addEventListener("pointerup", release, true);
+  window.addEventListener("pointercancel", release, true);
+  window.addEventListener("lostpointercapture", event => {
+    if (event.buttons === 0) release(event);
+  }, true);
+  window.addEventListener("pointermove", event => {
+    // Recover if a mouse was released outside the browser.
+    if (event.buttons === 0 && pointers.delete(event.pointerId) && gesture?.ptr === event.pointerId) {
+      gesture = null;
+      ghost(null);
+    }
+  }, true);
+
+  window.addEventListener("keydown", event => keys.add(event.code || event.key), true);
+  window.addEventListener("keyup", event => keys.delete(event.code || event.key), true);
+  const scrolling = event => {
+    if (event.target.closest?.("#faceThumbnails,#previewArt,#parkedViews")) return;
+    scrollUntil = performance.now() + wheelQuietMs;
+  };
+  document.addEventListener("wheel", scrolling, {passive: true, capture: true});
+  document.addEventListener("scroll", scrolling, {passive: true, capture: true});
+
+  function resetInput() {
+    for (const [pointerId, target] of pointers) {
+      if (target.hasPointerCapture?.(pointerId)) target.releasePointerCapture(pointerId);
+    }
+    pointers.clear();
+    keys.clear();
+    scrollUntil = 0;
+    gesture = null;
+    ghost(null);
+  }
+  window.addEventListener("blur", resetInput);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) resetInput();
+  });
+  return now => pointers.size === 0 && keys.size === 0 && now >= scrollUntil;
+}
+
+function selectPage(id, center = true) {
+  if (!byId[id]) return;
+  selectedPageId = id;
+  camera.goal = null;
+  if (center) aim(id, true);
+  previewId = id;
+  sceneDirty = true;
+  updateInspector();
+  persist();
+}
+
+function clearSelection() {
+  const focusedControl = document.activeElement?.closest(".win, #inspector");
+  if (selectedPageId === null && focusId === null && !focusedControl) return false;
+
+  selectedPageId = null;
+  focusWindow(null);
+  if (focusedControl) sphere.focus({preventScroll:true});
+  sceneDirty = true;
+  updateInspector();
+  persist();
+  return true;
+}
+
+function setAutoRotation(enabled) {
+  settings.auto = enabled;
+  camera.goal = null;
+  syncAuto();
+  persist();
+}
+
+function syncAuto() {
+  const button = $("anim");
+  button.innerHTML = icon(settings.auto ? "pause" : "play", 13);
+  button.title = settings.auto ? "暂停自转" : "开启自转";
+  button.setAttribute("aria-label", button.title);
+  const checkbox = $("setAuto");
+  if (checkbox) {
+    checkbox.checked = settings.auto;
+    invalidateThumbnail("settings");
+  }
+}
+$("pin").onclick = () => { if (selectedPageId) openWindow(selectedPageId, {keyboard: true}); };
+$("topSettings").innerHTML = icon("settings", 18);
+$("topSettings").onclick = () => openWindow("settings", {keyboard: true});
+$("help").onclick = () => $("manual").showModal();
+$("anim").onclick = () => setAutoRotation(!settings.auto);
+$("home").innerHTML=icon("home",15);$("home").onclick=()=>{zoom(1);aim(previewId, selectedPageId !== null);persist()};$("zoomIn").onclick=()=>{zoom(camera.zoom+.1);persist()};$("zoomOut").onclick=()=>{zoom(camera.zoom-.1);persist()};
+function attachSurface(target) {
+  target.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || !event.isPrimary || gesture) return;
+    event.preventDefault();
+    const box = sphere.getBoundingClientRect();
+    const x = event.clientX, y = event.clientY;
+    camera.goal = null;
+    gesture = {
+      id: hit(x - box.left, y - box.top), ptr: event.pointerId,
+      x, y, lastX: x, lastY: y, moved: false, rect: null, ok: false, snap: {}
+    };
+    target.setPointerCapture(event.pointerId);
+  });
+  target.addEventListener("pointermove", event => {
+    const g = gesture;
+    const x = event.clientX, y = event.clientY;
+    if (!g || g.ptr !== event.pointerId || !target.hasPointerCapture(event.pointerId)) {
+      if (target === sphere) {
+        const box = sphere.getBoundingClientRect();
+        sphere.style.cursor = hit(x - box.left, y - box.top) ? "pointer" : "grab";
+      }
+      return;
+    }
+    if (!g.moved && Math.hypot(x - g.x, y - g.y) > 7) {
+      g.moved = true;
+    }
+    if (g.moved && g.id) {
+      const area = $("world").getBoundingClientRect();
+      g.ok = x >= area.left && x <= area.right && y >= area.top && y <= area.bottom;
+      g.rect = g.ok && !windowsState[g.id] ? placement(g.id, x, y, g.snap) : null;
+      ghost(g.rect, g.id);
+    } else if (g.moved) {
+      camera.yaw += (x - g.lastX) * .006;
+      camera.tilt = bound(camera.tilt - (y - g.lastY) * .005, -1.25, 1.25);
+      sceneDirty = true;
+    }
+    g.lastX = x;
+    g.lastY = y;
+  });
+
+  function finish(event, cancelled) {
+    const g = gesture;
+    if (!g || g.ptr !== event.pointerId) return;
+    gesture = null;
+    ghost(null);
+    if (cancelled) return;
+    if (g.id && !g.moved) {
+      selectPage(g.id, false);
+    } else if (g.id && g.ok) {
+      if (windowsState[g.id]) openWindow(g.id);
+      else if (g.rect) openWindow(g.id, {rect: g.rect});
+      else say("没有足够的空位，请先缩小或收回一个窗口");
+    } else if (!g.id) {
+      if (g.moved) persist();
+      else clearSelection();
+    }
+  }
+  target.addEventListener("pointerup", event => finish(event, false));
+  target.addEventListener("pointercancel", event => finish(event, true));
+  target.addEventListener("lostpointercapture", event => finish(event, true));
+}
+attachSurface(sphere);
+sphere.addEventListener("wheel",e=>{e.preventDefault();zoom(camera.zoom-Math.sign(e.deltaY)*.045);persist()},{passive:false});
+document.addEventListener("keydown", event => {
+  if ($("manual").open || $("ratioGuide").open || event.isComposing || event.defaultPrevented) return;
+  if (event.key === "Escape" && clearSelection()) {
+    event.preventDefault();
+    return;
+  }
+  if (["TEXTAREA", "INPUT", "SELECT"].includes(event.target.tagName) ||
+      event.ctrlKey || event.metaKey || event.altKey) return;
+
+  if (event.key >= "1" && event.key <= "4") {
+    const slot = pages[Number(event.key) - 1];
+    const chat = conversations.get(listSelection);
+    const id = slot.kind === "chat" ? chatPageId((chat?.slot != null ? chat : activeConversations()[0])?.id) : slot.id;
+    if (byId[id]) selectPage(id);
+  } else if (event.key === "+" || event.key === "=" || event.key === "-") {
+    zoom(camera.zoom + (event.key === "-" ? -.1 : .1));
+    persist();
+  } else if (event.target === sphere || event.target === document.body) {
+    const turn = {ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1]}[event.key];
+    if (turn) {
+      camera.goal = null;
+      camera.yaw += turn[0];
+      camera.tilt = bound(camera.tilt + turn[1], -1.25, 1.25);
+      sceneDirty = true;
+      persist();
+      event.preventDefault();
+    } else if (event.key === "Enter" && selectedPageId) {
+      openWindow(selectedPageId, {keyboard: true});
+      event.preventDefault();
+    }
+  }
+});
+let resizeTimer;
+function reflow() {
+  sky();
+  sceneSize();
+  const before = Object.entries(windowsState), active = focusId;
+  for (const [id] of before) delete windowsState[id];
+  let lost = 0;
+  for (const [id, rect] of before) {
+    const fit = findSpace(id, rect, [rect.w, rect.h]);
+    if (fit) {
+      windowsState[id] = fit;
+      applyRect(id);
+    } else {
+      closeWindow(id, true);
+      lost++;
+    }
+  }
+  if (lost) {
+    const fallback = Object.keys(windowsState).at(-1) || null;
+    focusWindow(active && !windowsState[active] ? fallback : active);
+    say("空间变小，已收回 " + lost + " 个窗口");
+  }
+  updateInspector();
+  persist();
+}
+window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(reflow,80)});if (byId[saved.selected]) {
+  previewId = saved.selected;
+  if (saved.selectedPageId === previewId) selectedPageId = previewId;
+}
+if(typeof saved.zoom==="number"&&Number.isFinite(saved.zoom))zoom(saved.zoom);const initial={...saved.windows};sky();sceneSize();for(const [k,a] of Object.entries(initial)){if(byId[k]&&a&&[a.x,a.y,a.w,a.h].every(Number.isFinite))openWindow(k,{at:a,size:[a.w,a.h],quiet:true})}
+// Older layouts only recorded which windows were open.
+if (Object.hasOwn(saved, "activeWindowId")) {
+  const id = saved.activeWindowId;
+  focusWindow(typeof id === "string" && windowsState[id] ? id : null);
+}
+// Old demos stored a preview angle and also used its presence to pause rotation.
+const savedPose = saved.cameraPose ?? saved.previewPose;
+if (byId[saved.selected] && Number.isFinite(savedPose?.yaw) && Number.isFinite(savedPose?.tilt)) {
+  camera.yaw = savedPose.yaw;
+  camera.tilt = bound(savedPose.tilt, -1.25, 1.25);
+} else if (previewId !== "office") {
+  aim(previewId, true);
+}
+syncAuto();updateInspector();paint();requestAnimationFrame(spin);
+
+
+$("newConversation").onclick = createConversation;
+updateCreateButtons();
+$("review").onclick=()=>$("ratioGuide").showModal();
+$("ratioChoices").innerHTML=pages.map(p=>'<div class="ratioRow"><span style="--t:'+p.t+'">'+icon(p.id,16)+p.name+'</span>'+["regular","wide","tall"].map(mode=>'<a href="?review='+p.id+'-'+mode+'" target="_blank" rel="noopener" aria-label="'+p.name+' · '+layoutLabels[mode]+'">'+layoutLabels[mode]+' ↗</a>').join("")+'</div>').join("");
+if(reviewSpec){const {id,mode}=reviewSpec,D=dims(),size=mode==="wide"?[Math.min(1110,D.w-18),164]:mode==="tall"?[220,Math.min(690,D.h-18)]:byId[id].size;openWindow(id,{size,at:{x:Math.max(margin,(D.w-size[0])/2),y:Math.max(margin,(D.h-size[1])/2)},quiet:true});updateInspector();const a=windowsState[id];if(!a||layoutOf(a.w,a.h)!==mode)say("当前屏幕空间有限，已适配实际比例");}
+</script></body></html>
